@@ -2,12 +2,13 @@
 
 
 ## Overview
-
 The Character Creator will handle the necessary choices to make a V&V Character. In order, the user will:
-    1. Choose a species and (if applicable) Subspecies
-    2. Distribute points into their S.P.E.C.I.A.L. Stats
-    3. Select a background
-    4. Select their Tagged Skill(s)
+
+1. Choose a species and (if applicable) Subspecies
+2. Distribute points into their S.P.E.C.I.A.L. Stats
+3. Select a background
+4. Select their Tagged Skill(s)
+
 The application will track these decisions and display them to the user as the character creation process goes along.
 Once the character creation process has been finished, the application will output the created character to the user.
     
