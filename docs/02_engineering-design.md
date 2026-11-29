@@ -14,7 +14,7 @@ Once the character creation process has been finished, the application will outp
     
 ## System Diagram
 
-  ![V&V Character Creator Flowchart]([https://github.com/GarrettCapps/capps-cpw102-quarter-project/blob/planning/docs/V%26V%20Character%20Creator.drawio.png](https://github.com/GarrettCapps/capps-cpw102-quarter-project/blob/planning/docs/V%26V%20Character%20Creator.png))
+  ![V&V Character Creator Flowchart](https://github.com/GarrettCapps/capps-cpw102-quarter-project/blob/planning/docs/V%26V%20Character%20Creator.png)
 
 ## Technical Details
 
