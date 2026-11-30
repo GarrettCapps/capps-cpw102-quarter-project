@@ -5,6 +5,8 @@ import random
 
 species = 0
 background = 0
+# Used by Vault Dweller background
+side_effect = 0
 
 # Hit dice are used to determine hit points
 # And are spent by players in-game during short rests
@@ -159,10 +161,7 @@ def main():
     species = input_species_choice(species_list)
     # The Worker subspecies of Synths (synthetic humans) get a choice on
     # whether to tag Science or Barter.
-    if species_list[species] == "Gen. 2 Worker Synth":
-        worker_synth_tag_select(species_list[species])
-    if species_list[species] == "Gen. 3 Worker Synth":
-        worker_synth_tag_select(species_list[species])
+    add_species_tags(species_list[species])
     # assign S.P.E.C.I.A.L. points to stats
     distribute_special()
     #Update special modifiers now that special has been distributed
@@ -170,9 +169,6 @@ def main():
     # Prompt user to select a background
     print_header()
     background = input_background_choice(backgrounds_list)
-    #Vault dwellers recieve a random side effect with their perk
-    if backgrounds_list[background] == "Vault Dweller":
-        side_effect = generate_vault_dweller_side_effect()
     add_background_tags(backgrounds_list[background])
     # Selecting a tagged skill/ tagged skills
     distribute_skill_tags()
@@ -543,6 +539,8 @@ def add_background_tags(background_name):
     global science_tagged
     global small_guns_tagged
     global sneak_tagged
+    # Used by Vault Dweller background
+    global side_effect
 
     match background_name:
         case "Addict":
@@ -629,6 +627,8 @@ def add_background_tags(background_name):
             speech_tagged = True
             charisma_tagged = True
             intelligence_tagged = True
+            # Vault Dwellers get a random side effect as part of their perk
+            side_effect = generate_vault_dweller_side_effect()
         case "War Survivor":
             sneak_tagged = True
             agility_tagged = True
