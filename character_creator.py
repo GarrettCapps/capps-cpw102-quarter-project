@@ -441,8 +441,129 @@ def calculate_special_modifiers():
     agility_modifier = agility - 5
     luck_modifier = luck - 5
 
+def skill_tagged_or_not(skill_tagged, skill_name):
+    if skill_tagged == True:
+        print(f"[*] {skill_name}")
+    elif skill_tagged == False:
+        print(f"[ ] {skill_name}")
+
+def toggle_tag_skill(skill_tagged, skill_locked, skill_name):
+    if skill_locked == False:
+        if skill_tagged == True:
+            skill_tagged = False
+        else:
+            skill_tagged = True
+    else:
+        print(f"{skill_name} is tagged by your species, and so can not be changed!")
+    return skill_tagged
+
 def distribute_skill_tags():
-    pass
+    global melee_tagged
+    global energy_tagged
+    global explosives_tagged
+    global lockpick_tagged
+    global big_guns_tagged
+    global survival_tagged
+    global unarmed_tagged
+    global barter_tagged
+    global speech_tagged
+    global medicine_tagged
+    global repair_tagged
+    global science_tagged
+    global small_guns_tagged
+    global sneak_tagged
+    while True:
+        print_header()
+        print(f"[0]: {skill_tagged_or_not(melee_tagged, "Melee Weapons")}")
+        print(f"[1]: {skill_tagged_or_not(energy_tagged, "Energy Weapons")}")
+        print(f"[2]: {skill_tagged_or_not(explosives_tagged, "Explosives")}")
+        print(f"[3]: {skill_tagged_or_not(lockpick_tagged, "Lockpick")}")
+        print(f"[4]: {skill_tagged_or_not(big_guns_tagged, "Big Guns")}")
+        print(f"[5]: {skill_tagged_or_not(survival_tagged, "Survival")}")
+        print(f"[6]: {skill_tagged_or_not(unarmed_tagged, "Unarmed")}")
+        print(f"[7]: {skill_tagged_or_not(barter_tagged, "Barter")}")
+        print(f"[8]: {skill_tagged_or_not(speech_tagged, "Speech")}")
+        print(f"[9]: {skill_tagged_or_not(medicine_tagged, "Medicine")}")
+        print(f"[10]: {skill_tagged_or_not(repair_tagged, "Repair")}")
+        print(f"[11]: {skill_tagged_or_not(science_tagged, "Science")}")
+        print(f"[12]: {skill_tagged_or_not(small_guns_tagged, "Small Guns")}")
+        print(f"[13]: {skill_tagged_or_not(sneak_tagged, "Sneak")}")
+        print("Tagged skills recieve a bonus")
+        print("to their starting rank")
+        print(f"Skill Tags remaining: {tags_left}.")
+        tag_skill_choice = input("Select a skill to toggle tagged status: ")
+        try:
+            tag_skill_choice = int(tag_skill_choice)
+        except ValueError:
+            print("Please enter an integer value!")
+        else:
+            if tag_skill_choice < 0 or tag_skill_choice > 13:
+                match tag_skill_choice:
+                    case 0:
+                        # Melee Weapons
+                        melee_tagged = toggle_tag_skill(melee_tagged, melee_locked, "Melee Weapons")
+                    case 1:
+                        # Energy Weapons
+                        energy_tagged = toggle_tag_skill(energy_tagged, energy_locked, "Energy Weapons")
+                    case 2:
+                        # Explosives
+                        explosives_tagged = toggle_tag_skill(explosives_tagged, explosives_locked, "Explosives")
+                    case 3:
+                        # Lockpick
+                        lockpick_tagged = toggle_tag_skill(lockpick_tagged, lockpick_locked, "Lockpick")
+                    case 4:
+                        # Big Guns
+                        big_guns_tagged = toggle_tag_skill(big_guns_tagged, big_guns_locked, "Big Guns")
+                    case 5:
+                        # Survival
+                        survival_tagged = toggle_tag_skill(survival_tagged, survival_locked, "Survival")
+                    case 6:
+                        # Unarmed
+                        unarmed_tagged = toggle_tag_skill(unarmed_tagged, unarmed_locked, "Unarmed")
+                    case 7:
+                        # Barter
+                        barter_tagged = toggle_tag_skill(barter_tagged, barter_locked, "Barter")
+                    case 8:
+                        # Speech
+                        speech_tagged = toggle_tag_skill(speech_tagged, speech_locked, "Speech")
+                    case 9:
+                        # Medicine
+                        medicine_tagged = toggle_tag_skill(medicine_tagged, medicine_locked, "Medicine")
+                    case 10:
+                        # Repair
+                        repair_tagged = toggle_tag_skill(repair_tagged, repair_locked, "Repair")
+                    case 11:
+                        # Science
+                        science_tagged = toggle_tag_skill(science_tagged, science_locked, "Science")
+                    case 12:
+                        # Small Guns
+                        small_guns_tagged = toggle_tag_skill(small_guns_tagged, small_guns_locked, "Small Guns")
+                    case 13:
+                        # Sneak
+                        sneak_tagged = toggle_tag_skill(sneak_tagged, sneak_locked, "Sneak")
+        if tags_left == 0:
+            print_header()
+            print(f"[0]: {skill_tagged_or_not(melee_tagged, "Melee Weapons")}")
+            print(f"[1]: {skill_tagged_or_not(energy_tagged, "Energy Weapons")}")
+            print(f"[2]: {skill_tagged_or_not(explosives_tagged, "Explosives")}")
+            print(f"[3]: {skill_tagged_or_not(lockpick_tagged, "Lockpick")}")
+            print(f"[4]: {skill_tagged_or_not(big_guns_tagged, "Big Guns")}")
+            print(f"[5]: {skill_tagged_or_not(survival_tagged, "Survival")}")
+            print(f"[6]: {skill_tagged_or_not(unarmed_tagged, "Unarmed")}")
+            print(f"[7]: {skill_tagged_or_not(barter_tagged, "Barter")}")
+            print(f"[8]: {skill_tagged_or_not(speech_tagged, "Speech")}")
+            print(f"[9]: {skill_tagged_or_not(medicine_tagged, "Medicine")}")
+            print(f"[10]: {skill_tagged_or_not(repair_tagged, "Repair")}")
+            print(f"[11]: {skill_tagged_or_not(science_tagged, "Science")}")
+            print(f"[12]: {skill_tagged_or_not(small_guns_tagged, "Small Guns")}")
+            print(f"[13]: {skill_tagged_or_not(sneak_tagged, "Sneak")}")
+            print(f"Skill Tags remaining: {tags_left}.")
+            while True:
+                tags_confirm = input("Confirm tagged skills? [Y/N]: ").strip().upper()
+                if tags_confirm == "Y":
+                    return
+                elif tags_confirm == "N":
+                    break
 
 def calculate_skills():
     pass
