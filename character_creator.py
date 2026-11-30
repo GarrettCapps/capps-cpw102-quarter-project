@@ -123,7 +123,7 @@ def main():
     # for the sake of aesthetics
     print_header()
     # Prompt user to select species
-    species = input_species_choice()
+    species = input_species_choice(species_list)
     # Humans get more tagged skills and S.P.E.C.I.A.L. points
     # Using the text value rather than the integer to prevent
     # bugs if more species are added, shifting where Human is
@@ -158,8 +158,26 @@ def print_header():
     print("    Vaults and Vertibirds Character Creator Mk. I    ")
     print("=====================================================")
 
-def input_species_choice():
-    pass
+def input_species_choice(species_list):
+    print("[-1]: Random")
+    for i in range(len(species_list)):
+            # Number each choice
+            print(f"[{i}]: {species_list[i]}")
+    while True: #loop to ensure a valid input
+        try:
+            species_choice = int(input("Select a species: "))
+        except ValueError: # prevent non-integer input
+            print("Please enter an integer value!")
+        else:
+            #only return a valid value
+            if species_choice <= len(species_list):
+                # -1 indicates a random choice
+                if species_choice == -1:
+                    return random.randint(0, len(species_list))
+                else :
+                    return species_choice
+            else:
+                print("Please enter a valid choice!")
 
 def input_background_choice():
     pass
