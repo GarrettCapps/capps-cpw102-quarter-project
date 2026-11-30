@@ -3,6 +3,9 @@ import random
 # skills, species/subspecies and background
 # these are made global so that multiple functions can reference and modify them
 
+species = 0
+background = 0
+
 # Stats start at and have an absolute minimum of 1
 # And max out at 10
 strength = 1
@@ -114,6 +117,8 @@ tags_left = 1
 
 def main():
     # use the global variables
+    global species
+    global background
     global special_points
     global tags_left
     global melee
@@ -473,19 +478,27 @@ def calculate_special_modifiers():
 
 def skill_tagged_or_not(skill_tagged, skill_name):
     if skill_tagged == True:
-        print(f"[*] {skill_name}")
+        return(f"[*] {skill_name}")
     elif skill_tagged == False:
-        print(f"[ ] {skill_name}")
+        return(f"[ ] {skill_name}")
 
-def toggle_tag_skill(skill_tagged, skill_locked, skill_name):
+def stat_tagged_or_not(stat_tagged, stat_name):
+    if stat_tagged == True:
+        return(f"[*] {stat_name}")
+    elif stat_tagged == False:
+        return(f"[ ] {stat_name}")
+
+def toggle_tag_skill(skill_tagged, skill_locked, skill_name, tags_left):
     if skill_locked == False:
         if skill_tagged == True:
             skill_tagged = False
+            tags_left -= 1
         else:
             skill_tagged = True
+            tags_left -= 1
     else:
         print(f"{skill_name} is tagged by your species, and so can not be changed!")
-    return skill_tagged
+    return skill_tagged, tags_left
 
 def distribute_skill_tags():
     global melee_tagged
@@ -502,6 +515,7 @@ def distribute_skill_tags():
     global science_tagged
     global small_guns_tagged
     global sneak_tagged
+    global tags_left
     while True:
         print_header()
         print(f"[0]: {skill_tagged_or_not(melee_tagged, "Melee Weapons")}")
@@ -527,50 +541,50 @@ def distribute_skill_tags():
         except ValueError:
             print("Please enter an integer value!")
         else:
-            if tag_skill_choice < 0 or tag_skill_choice > 13:
+            if tag_skill_choice > 0 or tag_skill_choice < 13:
                 match tag_skill_choice:
                     case 0:
                         # Melee Weapons
-                        melee_tagged = toggle_tag_skill(melee_tagged, melee_locked, "Melee Weapons")
+                        melee_tagged, tags_left = toggle_tag_skill(melee_tagged, melee_locked, "Melee Weapons", tags_left)
                     case 1:
                         # Energy Weapons
-                        energy_tagged = toggle_tag_skill(energy_tagged, energy_locked, "Energy Weapons")
+                        energy_tagged, tags_left = toggle_tag_skill(energy_tagged, energy_locked, "Energy Weapons", tags_left)
                     case 2:
                         # Explosives
-                        explosives_tagged = toggle_tag_skill(explosives_tagged, explosives_locked, "Explosives")
+                        explosives_tagged, tags_left = toggle_tag_skill(explosives_tagged, explosives_locked, "Explosives", tags_left)
                     case 3:
                         # Lockpick
-                        lockpick_tagged = toggle_tag_skill(lockpick_tagged, lockpick_locked, "Lockpick")
+                        lockpick_tagged, tags_left = toggle_tag_skill(lockpick_tagged, lockpick_locked, "Lockpick", tags_left)
                     case 4:
                         # Big Guns
-                        big_guns_tagged = toggle_tag_skill(big_guns_tagged, big_guns_locked, "Big Guns")
+                        big_guns_tagged, tags_left = toggle_tag_skill(big_guns_tagged, big_guns_locked, "Big Guns", tags_left)
                     case 5:
                         # Survival
-                        survival_tagged = toggle_tag_skill(survival_tagged, survival_locked, "Survival")
+                        survival_tagged, tags_left = toggle_tag_skill(survival_tagged, survival_locked, "Survival", tags_left)
                     case 6:
                         # Unarmed
-                        unarmed_tagged = toggle_tag_skill(unarmed_tagged, unarmed_locked, "Unarmed")
+                        unarmed_tagged, tags_left = toggle_tag_skill(unarmed_tagged, unarmed_locked, "Unarmed", tags_left)
                     case 7:
                         # Barter
-                        barter_tagged = toggle_tag_skill(barter_tagged, barter_locked, "Barter")
+                        barter_tagged, tags_left = toggle_tag_skill(barter_tagged, barter_locked, "Barter", tags_left)
                     case 8:
                         # Speech
-                        speech_tagged = toggle_tag_skill(speech_tagged, speech_locked, "Speech")
+                        speech_tagged, tags_left = toggle_tag_skill(speech_tagged, speech_locked, "Speech", tags_left)
                     case 9:
                         # Medicine
-                        medicine_tagged = toggle_tag_skill(medicine_tagged, medicine_locked, "Medicine")
+                        medicine_tagged, tags_left = toggle_tag_skill(medicine_tagged, medicine_locked, "Medicine", tags_left)
                     case 10:
                         # Repair
-                        repair_tagged = toggle_tag_skill(repair_tagged, repair_locked, "Repair")
+                        repair_tagged, tags_left = toggle_tag_skill(repair_tagged, repair_locked, "Repair", tags_left)
                     case 11:
                         # Science
-                        science_tagged = toggle_tag_skill(science_tagged, science_locked, "Science")
+                        science_tagged, tags_left = toggle_tag_skill(science_tagged, science_locked, "Science", tags_left)
                     case 12:
                         # Small Guns
-                        small_guns_tagged = toggle_tag_skill(small_guns_tagged, small_guns_locked, "Small Guns")
+                        small_guns_tagged, tags_left = toggle_tag_skill(small_guns_tagged, small_guns_locked, "Small Guns", tags_left)
                     case 13:
                         # Sneak
-                        sneak_tagged = toggle_tag_skill(sneak_tagged, sneak_locked, "Sneak")
+                        sneak_tagged, tags_left = toggle_tag_skill(sneak_tagged, sneak_locked, "Sneak", tags_left)
         if tags_left == 0:
             print_header()
             print(f"[0]: {skill_tagged_or_not(melee_tagged, "Melee Weapons")}")
@@ -608,7 +622,9 @@ def calculate_skill(skill, skill_tagged, related_stat):
 
 
 
-def print_character_sheet():
-    pass
+def print_character_sheet(species_list, backgrounds_list):
+    print(f"Species: {species_list[species]}")
+    print(f"Background: {backgrounds_list[background]}")
+    print(f"{stat_tagged_or_not(strength_tagged, strength)} ")
 
 main()
