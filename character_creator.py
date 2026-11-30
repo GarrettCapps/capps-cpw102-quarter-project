@@ -150,7 +150,10 @@ def main():
     print_character_sheet()
 
 def print_header():
-    pass
+    print("=====================================================")
+    print("WELCOME TO ROBCO INDUSTRIES [TM] Termlink. RobcOS 1.0")
+    print("    Vaults and Vertibirds Character Creator Mk. I    ")
+    print("=====================================================")
 
 def input_species_choice():
     pass
