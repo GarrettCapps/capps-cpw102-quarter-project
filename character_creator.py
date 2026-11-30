@@ -137,9 +137,9 @@ def main():
     # The Worker subspecies of Synths (synthetic humans) get a choice on
     # whether to tag Science or Barter.
     if species_list[species] == "Gen. 2 Worker Synth":
-        worker_synth_tag_select()
+        worker_synth_tag_select(species_list[species])
     if species_list[species] == "Gen. 3 Worker Synth":
-        worker_synth_tag_select()
+        worker_synth_tag_select(species_list[species])
     print_header()
     # assign S.P.E.C.I.A.L. points to stats
     distribute_special()
@@ -192,7 +192,8 @@ def input_species_choice(species_list):
             else:
                 print("Please enter a valid choice!")
 
-#Background choice operates functionally the same as species
+# Background choice operates functionally the same as species
+# With the exception of text
 def input_background_choice(backgrounds_list):
     print("[-1]: Random")
     for i in range(len(backgrounds_list)):
@@ -214,7 +215,7 @@ def input_background_choice(backgrounds_list):
                     if background_confirm.strip().upper() == "Y":
                         return random.randint(0, len(backgrounds_list))
                 else :
-                    # Confirm the user selected the intended species
+                    # Confirm the user selected the intended background
                     print(f"You selected [{background_choice}]: {backgrounds_list[background_choice]}.")
                     background_confirm = input("Is that correct? [Y/N]:")
                     if background_confirm.strip().upper() == "Y":
@@ -222,8 +223,40 @@ def input_background_choice(backgrounds_list):
             else:
                 print("Please enter a valid choice!")
 
-def worker_synth_tag_select():
-    pass
+def worker_synth_tag_select(species_name):
+    global barter_tagged
+    global barter_locked
+    global science_tagged
+    global science_locked
+    print(f"{species_name} requires you to choose between two tag skills.")
+    print("[0]: Barter")
+    print("[1]: Science")
+    while True: #loop to ensure a valid input
+        try:
+            synth_tag_choice = int(input("Select a skill to tag: "))
+        except ValueError: # prevent non-integer input
+            print("Please enter an integer value!")
+        else:
+            if synth_tag_choice == 0 or synth_tag_choice == 1:
+                # Confirm the user selected the intended background
+                print(f"You selected [{synth_tag_choice}]: ", end="")
+                if synth_tag_choice == 0:
+                    print("Barter.")
+                else:
+                    print("Science.")
+                synth_tag_confirm = input("Is that correct? [Y/N]:")
+                if synth_tag_confirm.strip().upper() == "Y":
+                    if synth_tag_choice == 0:
+                        barter_tagged = True
+                        barter_locked = True
+                        break
+                    else:
+                        science_tagged = True
+                        science_locked = False
+                        break
+            else:
+                print("Please enter a valid choice!")
+
 
 def vault_dweller_perk_selector():
     pass
