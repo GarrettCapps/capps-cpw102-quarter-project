@@ -17,18 +17,29 @@ SPECIAL_MAXIMUM = 10
 # Stat modifiers are derived from the formula of the Stat - 5
 strength_modifier = -4
 perception_modifier = -4
-#etc.
+endurance_modifier = -4
+charisma_modifier = -4
+intelligence_modifier = -4
+agility_modifier = -4
+luck_modifier = -4
 
 # Tagged stats receive a bonus to saving throws, and need to be communicated to the user
 strength_tagged = False
 perception_tagged = False
-#etc.
+endurance_tagged = False
+charisma_tagged = False
+intelligence_tagged = False
+luck_tagged = False
 
 # Species give Stat bonuses which can not be removed
 # effectively raising the stat floor above 1. These variables track that
 strength_minimum = 1
 perception_minimum = 1
-#etc.
+endurance_minimum = 1
+charisma_modifier = 1
+intelligence_modifier = 1
+agility_modifer = 1
+luck_modifier = 1
 
 # Skills range from 0 to 100 and, at character creation,
 # are derives from their related S.P.E.C.I.A.L. stats
@@ -61,14 +72,34 @@ sneak = 0
 melee_tagged = False
 energy_tagged = False
 explosives_tagged = False
-#etc.
+lockpick_tagged = False
+big_guns_tagged = False
+survival_tagged = False
+unarmed_tagged = False
+barter_tagged = False
+speech_tagged = False
+medicine_tagged = False
+repair_tagged = False
+science_tagged = False
+small_guns_tagged = False
+sneak_tagged = False
 
 # (Most) Species give tagged skills. Tagged skills given by species can not be untagged
 # and so their status being locked needs to be tracked
 melee_locked = False
 energy_locked = False
 explosives_locked = False
-# etc.
+lockpick_locked = False
+big_guns_locked = False
+survival_locked = False
+unarmed_locked = False
+barter_locked = False
+speech_locked = False
+medicine_locked = False
+repair_locked = False
+science_locked = False
+small_guns_locked = False
+sneak_locked = False
 
 # SPECIAL points are spent by the user to increase their S.P.E.C.I.A.L. stats.
 # Most species get 33 points. Humans get 35.
@@ -117,4 +148,32 @@ def main():
     #
     calculate_skills()
     print_character_sheet()
+
+def print_header():
+    pass
+
+def input_species_choice():
+    pass
+
+def input_background_choice():
+    pass
+
+def worker_synth_tag_select():
+    pass
+
+def distribute_special():
+    pass
+
+def calculate_special_modifiers():
+    pass
+
+def distribute_skill_tags():
+    pass
+
+def calculate_skills():
+    pass
+
+def print_character_sheet():
+    pass
+
 main()
