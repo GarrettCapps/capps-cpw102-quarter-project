@@ -148,9 +148,9 @@ def main():
     # Prompt user to select a background
     print_header()
     background = input_background_choice(backgrounds_list)
-    #Vault dwellers recieve a random perk rather than a single static one
+    #Vault dwellers recieve a random side effect with their perk
     if backgrounds_list[background] == "Vault Dweller":
-        vault_dweller_perk_selector()
+        side_effect = generate_vault_dweller_side_effect()
     # Selecting a tagged skill/ tagged skills
     distribute_skill_tags()
     #
@@ -258,8 +258,15 @@ def worker_synth_tag_select(species_name):
                 print("Please enter a valid choice!")
 
 
-def vault_dweller_perk_selector():
-    pass
+def generate_vault_dweller_side_effect():
+    with open("side_effects.txt", "r") as file:
+            side_effects = [line.strip() for line in file.readlines()]
+    print("Vault Dwellers have a random side effect from their")
+    print("Vault and its experiment. You rolled:")
+    random_side_effect = random.randint(0, len(side_effects))
+    print(f"[{random_side_effect}]: {side_effects[random_side_effect]}")
+    return random_side_effect
+
 
 def distribute_special():
     pass
