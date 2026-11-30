@@ -13,8 +13,12 @@ side_effect = 0
 # Both hit dice and hit points must be communicated
 # to the user
 hit_dice_count = 0
-hit_dice = ""
+hit_dice = 0
 hit_points = 0
+
+# Radiation Resistance reduces rads taken by a percentage
+# and is largely dependent on species
+rad_resistance = 0
 
 # Stats start at and have an absolute minimum of 1
 # And max out at 10
@@ -132,6 +136,7 @@ def main():
     global background
     global special_points
     global tags_left
+    global hit_points
     global melee
     global energy
     global explosives
@@ -161,15 +166,15 @@ def main():
     species = input_species_choice(species_list)
     # The Worker subspecies of Synths (synthetic humans) get a choice on
     # whether to tag Science or Barter.
-    add_species_tags(species_list[species])
+    add_species_bonuses(species_list[species])
     # assign S.P.E.C.I.A.L. points to stats
     distribute_special()
-    #Update special modifiers now that special has been distributed
+    #Update S.P.E.C.I.A.L. modifiers now that S.P.E.C.I.A.L. has been distributed
     calculate_special_modifiers()
     # Prompt user to select a background
     print_header()
     background = input_background_choice(backgrounds_list)
-    add_background_tags(backgrounds_list[background])
+    add_background_bonuses(backgrounds_list[background])
     # Selecting a tagged skill/ tagged skills
     distribute_skill_tags()
     # Calculate the ranks of all skills
@@ -187,6 +192,8 @@ def main():
     science = calculate_skill(science, science_tagged, intelligence)
     small_guns = calculate_skill(small_guns, small_guns_tagged, agility)
     sneak = calculate_skill(sneak, sneak_tagged, agility)
+    # Calculate character's Hit Points
+    hit_points = calculate_hit_points(hit_dice, endurance_modifier)
     # Final output
     print_header()
     print_character_sheet(species_list, backgrounds_list)
@@ -266,7 +273,7 @@ def input_background_choice(backgrounds_list):
             else:
                 print("Please enter a valid choice!")
 
-def add_species_tags(species_name):
+def add_species_bonuses(species_name):
     # Each species gives a S.P.E.C.I.A.L. stat bonus.
     # Most also give a tagged skill
     # Species also determines a character's hit dice
@@ -316,12 +323,14 @@ def add_species_tags(species_name):
     global speed
     global hit_dice_count
     global hit_dice
+    global rad_resistance
     match species_name:
         case "RobCo Assaultron":
             agility += 2
             speed = 35
             hit_dice_count = 1
-            hit_dice = "d8"
+            hit_dice = 8
+            rad_resistance = 50
 
             endurance += 1
             sneak_tagged = True
@@ -329,7 +338,8 @@ def add_species_tags(species_name):
             agility += 2
             speed = 35
             hit_dice_count = 1
-            hit_dice = "d8"
+            hit_dice = 8
+            rad_resistance = 50
 
             perception += 1
             energy_tagged = True
@@ -337,7 +347,7 @@ def add_species_tags(species_name):
             endurance += 2
             speed = 35
             hit_dice_count = 1
-            hit_dice = "d6"
+            hit_dice = 6
 
             agility += 1
             sneak_tagged = True
@@ -345,7 +355,7 @@ def add_species_tags(species_name):
             endurance += 2
             speed = 35
             hit_dice_count = 1
-            hit_dice = "d6"
+            hit_dice = 6
 
             endurance += 1
             sneak_tagged = True
@@ -353,7 +363,7 @@ def add_species_tags(species_name):
             charisma += 2
             speed = 30
             hit_dice_count = 1
-            hit_dice = "d8"
+            hit_dice = 8
 
             # Humans get additional free tags
             # and S.P.E.C.I.A.L. points
@@ -363,7 +373,8 @@ def add_species_tags(species_name):
             intelligence += 2
             speed = 35
             hit_dice_count = 1
-            hit_dice = "d8"
+            hit_dice = 8
+            rad_resistance = 50
 
             luck += 1
             repair_tagged = True
@@ -371,7 +382,8 @@ def add_species_tags(species_name):
             intelligence += 2
             speed = 35
             hit_dice_count = 1
-            hit_dice = "d8"
+            hit_dice = 8
+            rad_resistance = 50
 
             endurance += 1
             energy_tagged = True
@@ -379,7 +391,8 @@ def add_species_tags(species_name):
             intelligence += 2
             speed = 35
             hit_dice_count = 1
-            hit_dice = "d8"
+            hit_dice = 8
+            rad_resistance = 50
 
             charisma += 1
             medicine_tagged = True
@@ -387,7 +400,8 @@ def add_species_tags(species_name):
             endurance += 2
             speed = 25
             hit_dice_count = 1
-            hit_dice = "d12"
+            hit_dice = 12
+            rad_resistance = 50
 
             endurance += 1
             unarmed_tagged = True
@@ -395,7 +409,8 @@ def add_species_tags(species_name):
             endurance += 2
             speed = 25
             hit_dice_count = 1
-            hit_dice = "d12"
+            hit_dice = 12
+            rad_resistance = 50
 
             intelligence += 1
             medicine_tagged = True
@@ -403,7 +418,8 @@ def add_species_tags(species_name):
             endurance += 2
             speed = 25
             hit_dice_count = 1
-            hit_dice = "d12"
+            hit_dice = 12
+            rad_resistance = 50
 
             perception += 1
             energy_tagged = True
@@ -411,7 +427,8 @@ def add_species_tags(species_name):
             endurance += 2
             speed = 25
             hit_dice_count = 1
-            hit_dice = "d12"
+            hit_dice = 12
+            rad_resistance = 50
 
             strength += 1
             unarmed_tagged = True
@@ -419,7 +436,8 @@ def add_species_tags(species_name):
             intelligence += 2
             speed = 25
             hit_dice_count = 1
-            hit_dice = "d10"
+            hit_dice = 10
+            rad_resistance = 50
 
             luck += 1
             science_tagged = True
@@ -427,7 +445,8 @@ def add_species_tags(species_name):
             intelligence += 2
             speed = 25
             hit_dice_count = 1
-            hit_dice = "d10"
+            hit_dice = 10
+            rad_resistance = 50
 
             strength += 1
             repair_tagged = True
@@ -435,7 +454,8 @@ def add_species_tags(species_name):
             luck += 2
             speed = 35
             hit_dice_count = 1
-            hit_dice = "d10"
+            hit_dice = 10
+            rad_resistance = 50
 
             endurance += 1
             science_tagged = True
@@ -443,7 +463,8 @@ def add_species_tags(species_name):
             luck += 2
             speed = 35
             hit_dice_count = 1
-            hit_dice = "d10"
+            hit_dice = 10
+            rad_resistance = 50
 
             charisma += 1
             barter_tagged = True
@@ -451,7 +472,8 @@ def add_species_tags(species_name):
             strength += 2
             speed = 30
             hit_dice_count = 1
-            hit_dice = "d12"
+            hit_dice = 12
+            rad_resistance = 100
 
             endurance += 1
             small_guns_tagged = True
@@ -459,7 +481,8 @@ def add_species_tags(species_name):
             strength += 2
             speed = 30
             hit_dice_count = 1
-            hit_dice = "d12"
+            hit_dice = 12
+            rad_resistance = 100
 
             intelligence += 1
             melee_tagged = True
@@ -467,7 +490,8 @@ def add_species_tags(species_name):
             strength += 2
             speed = 30
             hit_dice_count = 1
-            hit_dice = "d12"
+            hit_dice = 12
+            rad_resistance = 100
 
             agility += 1
             sneak_tagged = True
@@ -476,7 +500,8 @@ def add_species_tags(species_name):
             intelligence += 1
             speed = 30
             hit_dice_count = 1
-            hit_dice = "d6"
+            hit_dice = 6
+            rad_resistance = 50
 
             perception += 1
             energy_tagged = True
@@ -485,7 +510,8 @@ def add_species_tags(species_name):
             intelligence += 1
             speed = 30
             hit_dice_count = 1
-            hit_dice = "d6"
+            hit_dice = 6
+            rad_resistance = 50
 
             # Worker synths get to choose to tag either Science or Barter
             worker_synth_tag_select(species_name)
@@ -493,7 +519,7 @@ def add_species_tags(species_name):
             perception += 2
             speed = 30
             hit_dice_count = 1
-            hit_dice = "d8"
+            hit_dice = 8
 
             perception += 1
             energy_tagged = True
@@ -501,18 +527,18 @@ def add_species_tags(species_name):
             perception += 2
             speed = 30
             hit_dice_count = 1
-            hit_dice = "d8"
+            hit_dice = 8
 
             charisma += 1
             worker_synth_tag_select(species_name)
         case _:
             # Homebrew species handling
-            add_homebrew_species_tags()
+            add_homebrew_species_bonuses()
 
-def add_homebrew_species_tags():
+def add_homebrew_species_bonuses():
     pass
 
-def add_background_tags(background_name):
+def add_background_bonuses(background_name):
     # Each background gives one tag skill and two tag stats
     # More or less unique to that background.
     # Using global tagged varaibles
@@ -637,7 +663,7 @@ def add_background_tags(background_name):
             # Homebrew Background Handling
             add_homebrew_background_tags()
 
-def add_homebrew_background_tags():
+def add_homebrew_background_bonuses():
     pass
 
 
@@ -686,6 +712,7 @@ def generate_vault_dweller_side_effect():
     random_side_effect = random.randint(0, len(side_effects))
     # Print to user
     print(f"[{random_side_effect}]: {side_effects[random_side_effect]}")
+    # Save for printing at the end
     return random_side_effect
 
 
@@ -861,6 +888,12 @@ def calculate_special_modifiers():
     intelligence_modifier = intelligence - 5
     agility_modifier = agility - 5
     luck_modifier = luck - 5
+
+def calculate_hit_points(hit_dice, endurance_modifier):
+    # Starting HP for characters is the maxmimum roll of their
+    # Hit Die plus their endurance modifier
+    hit_points = hit_dice + endurance_modifier
+    return hit_points
 
 def tagged_or_not(tagged):
     # Used when printing skills and stats to the console
@@ -1041,5 +1074,14 @@ def print_character_sheet(species_list, backgrounds_list):
     print(f"{tagged_or_not(science_tagged)} Science: {science}")
     print(f"{tagged_or_not(small_guns_tagged)} Small Guns: {small_guns}")
     print(f"{tagged_or_not(sneak_tagged)} Sneak: {sneak}")
+    print("")
+    print("OTHER STATS:")
+    print("")
+    print(f"Hit Points: {hit_points}")
+    print(f"Hit Dice: {hit_dice_count}d{hit_dice}")
+    print(f"Rad Resistance: {rad_resistance}%")
+    print(f"Speed: {speed}")
+    #print(f"Inventory: {inventory}")
+    #print(f"Perks: {perks_list}")
 
 main()
