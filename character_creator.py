@@ -143,6 +143,9 @@ def main():
     calculate_special_modifiers()
     # Prompt user to select a background
     background = input_background_choice()
+    #Vault dwellers recieve a random perk rather than a single static one
+    if backgrounds_list[background] == "Vault Dweller":
+        vault_dweller_perk_selector()
     # Selecting a tagged skill/ tagged skills
     distribute_skill_tags()
     #
@@ -162,6 +165,9 @@ def input_background_choice():
     pass
 
 def worker_synth_tag_select():
+    pass
+
+def vault_dweller_perk_selector():
     pass
 
 def distribute_special():
