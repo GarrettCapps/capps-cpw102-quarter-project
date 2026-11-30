@@ -1,0 +1,22 @@
+Addict
+City Dweller
+Doctor
+Farmer
+Follower
+Gang Member
+Greaser
+Hunter
+Infiltrator
+Investigator
+Mechanic
+Mercenary
+Merchant
+Raider
+Scavver
+Scientist
+Settler
+Soldier
+Thief
+Tribal
+Vault Dweller
+War Survivor
