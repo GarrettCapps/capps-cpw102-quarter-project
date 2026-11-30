@@ -83,6 +83,8 @@ repair_tagged = False
 science_tagged = False
 small_guns_tagged = False
 sneak_tagged = False
+# Tagged skills gain a bonus of +15 to their starting rank
+TAGGED_BONUS = 15
 
 # (Most) Species give tagged skills. Tagged skills given by species can not be untagged
 # and so their status being locked needs to be tracked
@@ -114,6 +116,20 @@ def main():
     # use the global variables
     global special_points
     global tags_left
+    global melee
+    global energy
+    global explosives
+    global lockpick
+    global big_guns
+    global survival
+    global unarmed
+    global barter
+    global speech
+    global medicine
+    global repair
+    global science
+    global small_guns
+    global sneak
     # input lists of species/subspecies and backgrounds
     # The user will select species and subspecies simultaneously
     # As I am unsure how I would associate them with each other with the modular approach I've taken
@@ -152,8 +168,22 @@ def main():
         side_effect = generate_vault_dweller_side_effect()
     # Selecting a tagged skill/ tagged skills
     distribute_skill_tags()
-    #
-    calculate_skills()
+    # Calculate the ranks of all skills
+    melee = calculate_skill(melee, melee_tagged, strength)
+    energy = calculate_skill(energy, energy_tagged, perception)
+    explosives = calculate_skill(explosives, explosives_tagged, perception)
+    lockpick = calculate_skill(lockpick, lockpick_tagged, perception)
+    big_guns = calculate_skill(big_guns, big_guns_tagged, endurance)
+    survival = calculate_skill(survival, survival_tagged, endurance)
+    unarmed = calculate_skill(unarmed, unarmed_tagged, endurance)
+    barter = calculate_skill(barter, barter_tagged, charisma)
+    speech = calculate_skill(speech, speech_tagged, charisma)
+    medicine = calculate_skill(medicine, medicine_tagged, intelligence)
+    repair = calculate_skill(repair, repair_tagged, intelligence)
+    science = calculate_skill(science, science_tagged, intelligence)
+    small_guns = calculate_skill(small_guns, small_guns_tagged, agility)
+    sneak = calculate_skill(sneak, sneak_tagged, agility)
+    # Final output
     print_character_sheet()
 
 def print_header():
@@ -565,8 +595,18 @@ def distribute_skill_tags():
                 elif tags_confirm == "N":
                     break
 
-def calculate_skills():
-    pass
+def calculate_skill(skill, skill_tagged, related_stat):
+    # Base skill rank calculation
+    skill = 2 * related_stat
+    # Luck gives a small bonus to starting skill rank
+    skill += luck
+    # Tagged skills get a bonus of +15 to their starting rank
+    if skill_tagged == True:
+        skill += TAGGED_BONUS
+    return skill
+    
+
+
 
 def print_character_sheet():
     pass
