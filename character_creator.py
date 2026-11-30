@@ -111,6 +111,9 @@ special_points = 33
 tags_left = 1
 
 def main():
+    # use the global variables
+    global special_points
+    global tags_left
     # input lists of species/subspecies and backgrounds
     # The user will select species and subspecies simultaneously
     # As I am unsure how I would associate them with each other with the modular approach I've taken
@@ -143,7 +146,8 @@ def main():
     #Update special modifiers now that special has been distributed
     calculate_special_modifiers()
     # Prompt user to select a background
-    background = input_background_choice()
+    print_header()
+    background = input_background_choice(backgrounds_list)
     #Vault dwellers recieve a random perk rather than a single static one
     if backgrounds_list[background] == "Vault Dweller":
         vault_dweller_perk_selector()
@@ -188,8 +192,35 @@ def input_species_choice(species_list):
             else:
                 print("Please enter a valid choice!")
 
-def input_background_choice():
-    pass
+#Background choice operates functionally the same as species
+def input_background_choice(backgrounds_list):
+    print("[-1]: Random")
+    for i in range(len(backgrounds_list)):
+            # Number each choice
+            print(f"[{i}]: {backgrounds_list[i]}")
+    while True: #loop to ensure a valid input
+        try:
+            background_choice = int(input("Select a background: "))
+        except ValueError: # prevent non-integer input
+            print("Please enter an integer value!")
+        else:
+            #only return a valid value
+            if background_choice <= len(backgrounds_list):
+                # -1 indicates a random choice
+                if background_choice == -1:
+                    # Confirm the user intended to select random
+                    print("You selected [-1]: Random.")
+                    background_confirm = input("Is that correct? [Y/N]:")
+                    if background_confirm.strip().upper() == "Y":
+                        return random.randint(0, len(backgrounds_list))
+                else :
+                    # Confirm the user selected the intended species
+                    print(f"You selected [{background_choice}]: {backgrounds_list[background_choice]}.")
+                    background_confirm = input("Is that correct? [Y/N]:")
+                    if background_confirm.strip().upper() == "Y":
+                        return background_choice
+            else:
+                print("Please enter a valid choice!")
 
 def worker_synth_tag_select():
     pass
