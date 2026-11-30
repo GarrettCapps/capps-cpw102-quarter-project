@@ -1,0 +1,22 @@
++2 damage with Unarmed/Melee Weapons when under withdrawal effects.
+You can reroll a Speech check towards a resident of a city a number of times equal to your CHR per day. You have advantage on Initiative while you have the Well Rested condition.
+Once a day you can remove an addiction, disease, or 100 Rads.
+Forage/Harvest twice as much food. You regain an additional 3 hit points when you consume cooked meat or produce.
+Instead of reducing your stats, levels of radiation poisoning instead increase those stats by the same amount. 1000 Rad Tables work as normal.
+Once per turn when you hit with an attack, you can add +1 damage for each ally that attacked that target within the last round.
+Sweet Rolls give you +1 AGI and LCK. +1 DR while wearing a Greaser Jacket.
++2 damage against Animals. You have advantage on PER or Survival checks to track Animals.
+You have advantage on Speech checks to appear to be someone else. You can use Speech in place of another skill related to your assumed persona a number of times equal to your CHR per day.
+You can subtract your Intelligence Score from a Lockpick, Science, Sneak, or Speech check a number of times equal to your INT per day.
+You can use Repair instead of Science when dealing with electronics, including hacking attempts. Advantage on Repair checks to attach mods (The Mechanist’s Toolbox)
+You can move up to half your speed as part of reloading a weapon.
+You receive a 25% discount on Pack Brahmin, Storage Harnesses, and Trade Goods, you have advantage on one check per Caravan Run and you ignore the negative effects of all weather except Radstorms.
+Advantage on Speech checks to intimidate. Once per day when you reduce someone with Good or Very Good Karma to 0 HP you gain Temp. HP equal to your level.
+You have +20 Carry Weight. You have Advantage on Barter checks to sell salvaged goods.
+You can choose to use Science in place of all three checks of a Speech Contest. If the other person has a higher Science skill than you, you automatically fail.
+You have -20 bonus to Repair Checks to build or repair structures. You can use your INT in place of any other stat when rolling a Settlement Action.
+You have the Power Armor Training perk. Your movement speed increases by 5 while wearing power armor or if you are a robot.
+Moving full speed does not add a penalty to sneaking. You have Advantage on Sneak checks to conceal weapons with the Holdout property.
++2 to END saves to resist disease, +50 Poison Resist.
+You can use your CHR in place of any other stat when rolling a Vault Action. You gain the following side effects due to your Vault’s experiment:
+You have advantage on all checks related to Pre-War common knowledge.

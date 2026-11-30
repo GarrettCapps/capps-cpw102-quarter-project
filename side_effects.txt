@@ -1,0 +1,6 @@
+-5 Movement Speed
+-10 Rad Resist (Minimum 0)
+Disadvantage on Addiction Saves
+-20 Carry Weight
++1 AP Cost to use the Dodge or Sprint actions.
+You take 2x Cryo damage
