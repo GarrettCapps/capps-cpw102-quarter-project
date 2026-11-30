@@ -13,7 +13,7 @@ Utility Protectron
 Think Tank Robobrain
 Mariposa Robobrain
 RobCo Securitron
-Independant Securitron
+Independent Securitron
 East Coast Super Mutant
 West Coast Super Mutant
 Nightkin Super Mutant

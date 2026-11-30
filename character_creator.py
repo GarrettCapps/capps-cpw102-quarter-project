@@ -6,6 +6,14 @@ import random
 species = 0
 background = 0
 
+# Hit dice are used to determine hit points
+# And are spent by players in-game during short rests
+# Both hit dice and hit points must be communicated
+# to the user
+hit_dice_count = 0
+hit_dice = ""
+hit_points = 0
+
 # Stats start at and have an absolute minimum of 1
 # And max out at 10
 strength = 1
@@ -149,13 +157,6 @@ def main():
     print_header()
     # Prompt user to select species
     species = input_species_choice(species_list)
-    # Humans get more tagged skills and S.P.E.C.I.A.L. points
-    # Using the text value rather than the integer to prevent
-    # bugs if more species are added, shifting where Human is
-    # on the list
-    if species_list[species] == "Human":
-        special_points += 2
-        tags_left += 2
     # The Worker subspecies of Synths (synthetic humans) get a choice on
     # whether to tag Science or Barter.
     if species_list[species] == "Gen. 2 Worker Synth":
@@ -269,7 +270,253 @@ def input_background_choice(backgrounds_list):
             else:
                 print("Please enter a valid choice!")
 
-def add_background_tags(background):
+def add_species_tags(species_name):
+    # Each species gives a S.P.E.C.I.A.L. stat bonus.
+    # Most also give a tagged skill
+    # Species also determines a character's hit dice
+    # And their base speed
+
+    # S.P.E.C.I.A.L. Stats
+    global strength
+    global perception
+    global endurance
+    global charisma
+    global intelligence
+    global agility
+    global luck
+    global special_points
+    # Skills
+    global melee_tagged
+    global energy_tagged
+    global explosives_tagged
+    global lockpick_tagged
+    global big_guns_tagged
+    global survival_tagged
+    global unarmed_tagged
+    global barter_tagged
+    global speech_tagged
+    global medicine_tagged
+    global repair_tagged
+    global science_tagged
+    global small_guns_tagged
+    global sneak_tagged
+    global tags_left
+    # Skill tags added by subspecies can not be removed
+    global melee_locked
+    global energy_locked
+    global explosives_locked
+    global lockpick_locked
+    global big_guns_locked
+    global survival_locked
+    global unarmed_locked
+    global barter_locked
+    global speech_locked
+    global medicine_locked
+    global repair_locked
+    global science_locked
+    global small_guns_locked
+    global sneak_locked
+    # Other stats affected by species
+    global speed
+    global hit_dice_count
+    global hit_dice
+    match species_name:
+        case "RobCo Assaultron":
+            agility += 2
+            speed = 35
+            hit_dice_count = 1
+            hit_dice = "d8"
+
+            endurance += 1
+            sneak_tagged = True
+        case "Gunner Assaultron":
+            agility += 2
+            speed = 35
+            hit_dice_count = 1
+            hit_dice = "d8"
+
+            perception += 1
+            energy_tagged = True
+        case "Ghoul":
+            endurance += 2
+            speed = 35
+            hit_dice_count = 1
+            hit_dice = "d6"
+
+            agility += 1
+            sneak_tagged = True
+        case "Glowing One Ghoul":
+            endurance += 2
+            speed = 35
+            hit_dice_count = 1
+            hit_dice = "d6"
+
+            endurance += 1
+            sneak_tagged = True
+        case "Human":
+            charisma += 2
+            speed = 30
+            hit_dice_count = 1
+            hit_dice = "d8"
+
+            # Humans get additional free tags
+            # and S.P.E.C.I.A.L. points
+            tags_left += 2
+            special_points += 2
+        case "Mr. Handy":
+            intelligence += 2
+            speed = 35
+            hit_dice_count = 1
+            hit_dice = "d8"
+
+            luck += 1
+            repair_tagged = True
+        case "Mr. Gutsy":
+            intelligence += 2
+            speed = 35
+            hit_dice_count = 1
+            hit_dice = "d8"
+
+            endurance += 1
+            energy_tagged = True
+        case "Miss Nanny":
+            intelligence += 2
+            speed = 35
+            hit_dice_count = 1
+            hit_dice = "d8"
+
+            charisma += 1
+            medicine_tagged = True
+        case "Protectron Fire Brigadier":
+            endurance += 2
+            speed = 25
+            hit_dice_count = 1
+            hit_dice = "d12"
+
+            endurance += 1
+            unarmed_tagged = True
+        case "Medic Protectron":
+            endurance += 2
+            speed = 25
+            hit_dice_count = 1
+            hit_dice = "d12"
+
+            intelligence += 1
+            medicine_tagged = True
+        case "Police Protectron":
+            endurance += 2
+            speed = 25
+            hit_dice_count = 1
+            hit_dice = "d12"
+
+            perception += 1
+            energy_tagged = True
+        case "Utility Protectron":
+            endurance += 2
+            speed = 25
+            hit_dice_count = 1
+            hit_dice = "d12"
+
+            strength += 1
+            unarmed_tagged = True
+        case "Think Tank Robobrain":
+            intelligence += 2
+            speed = 25
+            hit_dice_count = 1
+            hit_dice = "d10"
+
+            luck += 1
+            science_tagged = True
+        case "Mariposa Robobrain":
+            intelligence += 2
+            speed = 25
+            hit_dice_count = 1
+            hit_dice = "d10"
+
+            strength += 1
+            repair_tagged = True
+        case "RobCo Securitron":
+            luck += 2
+            speed = 35
+            hit_dice_count = 1
+            hit_dice = "d10"
+
+            endurance += 1
+            science_tagged = True
+        case "Independent Securitron":
+            luck += 2
+            speed = 35
+            hit_dice_count = 1
+            hit_dice = "d10"
+
+            charisma += 1
+            barter_tagged = True
+        case "East Coast Super Mutant":
+            strength += 2
+            speed = 30
+            hit_dice_count = 1
+            hit_dice = "d12"
+
+            endurance += 1
+            small_guns_tagged = True
+        case "West Coast Super Mutant":
+            strength += 2
+            speed = 30
+            hit_dice_count = 1
+            hit_dice = "d12"
+
+            intelligence += 1
+            melee_tagged = True
+        case "Nightkin Super Mutant":
+            strength += 2
+            speed = 30
+            hit_dice_count = 1
+            hit_dice = "d12"
+
+            agility += 1
+            sneak_tagged = True
+        case "Gen. 2 Synth Strider":
+            endurance += 1
+            intelligence += 1
+            speed = 30
+            hit_dice_count = 1
+            hit_dice = "d6"
+
+            perception += 1
+            energy_tagged = True
+        case "Gen. 2 Synth Worker":
+            endurance += 1
+            intelligence += 1
+            speed = 30
+            hit_dice_count = 1
+            hit_dice = "d6"
+
+            # Worker synths get to choose to tag either Science or Barter
+            worker_synth_tag_select(species_name)
+        case "Gen. 3 Synth Strider":
+            perception += 2
+            speed = 30
+            hit_dice_count = 1
+            hit_dice = "d8"
+
+            perception += 1
+            energy_tagged = True
+        case "Gen. 3 Synth Worker":
+            perception += 2
+            speed = 30
+            hit_dice_count = 1
+            hit_dice = "d8"
+
+            charisma += 1
+            worker_synth_tag_select(species_name)
+        case _:
+            # Homebrew species handling
+            add_homebrew_species_tags()
+
+def add_homebrew_species_tags():
+    pass
+
+def add_background_tags(background_name):
     # Each background gives one tag skill and two tag stats
     # More or less unique to that background.
     # Using global tagged varaibles
@@ -297,7 +544,7 @@ def add_background_tags(background):
     global small_guns_tagged
     global sneak_tagged
 
-    match background:
+    match background_name:
         case "Addict":
             melee_tagged = True
             endurance_tagged = True
