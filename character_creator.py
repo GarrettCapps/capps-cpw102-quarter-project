@@ -426,7 +426,20 @@ def distribute_special():
                     break
 
 def calculate_special_modifiers():
-    pass
+    global strength_modifier
+    global perception_modifier
+    global endurance_modifier
+    global charisma_modifier
+    global intelligence_modifier
+    global agility_modifier
+    global luck_modifier
+    strength_modifier = strength - 5
+    perception_modifier = perception - 5
+    endurance_modifier = endurance - 5
+    charisma_modifier = charisma - 5
+    intelligence_modifier = intelligence - 5
+    agility_modifier = agility - 5
+    luck_modifier = luck - 5
 
 def distribute_skill_tags():
     pass
