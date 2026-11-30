@@ -36,10 +36,10 @@ luck_tagged = False
 strength_minimum = 1
 perception_minimum = 1
 endurance_minimum = 1
-charisma_modifier = 1
-intelligence_modifier = 1
-agility_modifer = 1
-luck_modifier = 1
+charisma_minimum = 1
+intelligence_minimum = 1
+agility_minimum = 1
+luck_minimum = 1
 
 # Skills range from 0 to 100 and, at character creation,
 # are derives from their related S.P.E.C.I.A.L. stats
@@ -140,7 +140,6 @@ def main():
         worker_synth_tag_select(species_list[species])
     if species_list[species] == "Gen. 3 Worker Synth":
         worker_synth_tag_select(species_list[species])
-    print_header()
     # assign S.P.E.C.I.A.L. points to stats
     distribute_special()
     #Update special modifiers now that special has been distributed
@@ -268,8 +267,139 @@ def generate_vault_dweller_side_effect():
     return random_side_effect
 
 
+def modify_special(stat, stat_minimum, stat_maximum, stat_change, special_points):
+    # Ensure that the stat remains within its bounds
+    if stat + stat_change >= stat_minimum:
+        if stat_change < 0:
+            # Subtracting
+            stat += stat_change
+            special_points -= stat_change
+        elif stat + stat_change <= stat_maximum:
+            # Adding
+            if stat_change <= special_points:
+                stat += stat_change
+                special_points -= stat_change
+            else:
+                # Not enough S.P.E.C.I.A.L. Points
+                stat += special_points
+                special_points = 0
+        else:
+            #Adding too much
+            if special_points <= stat_maximum - stat:
+                special_points -= (stat_maximum - stat)
+                stat = stat_maximum
+            else:
+                # Not enough S.P.E.C.I.A.L. Points
+                stat += special_points
+                special_points = 0
+    else:
+        #subtracting too much
+        special_points += (stat - stat_minimum)
+        stat = stat_minimum
+    return stat, special_points
+
 def distribute_special():
-    pass
+    global strength
+    global perception
+    global endurance
+    global charisma
+    global intelligence
+    global agility
+    global luck
+    global special_points
+    while special_points > 0:
+        print_header()
+        print(f"[1]: Strength: {strength}")
+        print(f"[2]: Perception: {perception}")
+        print(f"[3]: Endurance: {endurance}")
+        print(f"[4]: Charisma: {charisma}")
+        print(f"[5]: Intelligence: {intelligence}")
+        print(f"[6]: Agility: {agility}")
+        print(f"[7]: Luck: {luck}")
+        print(f"S.P.E.C.I.A.L. Points remaining: {special_points}")
+        while True:
+            stat = input("Select a S.P.E.C.I.A.L. stat to modify: ")
+            try:
+                stat = int(stat)
+            except ValueError:
+                print("Please enter a valid stat!")
+            else:
+                break
+        match stat:
+            case 1:
+                # Strength
+                print("Modifying Strength.")
+                stat_change = input("Enter amount to modify by: ")
+                try:
+                    stat_modification = int(stat_modification)
+                except ValueError:
+                    print("Please enter an integer value!")
+                else:
+                    strength, special_points = modify_special("Strength", strength_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
+            case 2:
+                # Perception
+                print("Modifying Perception.")
+                stat_modification = input("Enter amount to modify by: ")
+                try:
+                    stat_modification = int(stat_modification)
+                except ValueError:
+                    print("Please enter an integer value!")
+                else:
+                    perception, special_points = modify_special("Perception", perception_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
+            case 3:
+                # Endurance
+                print("Modifying Endurance.")
+                stat_modification = input("Enter amount to modify by: ")
+                try:
+                    stat_modification = int(stat_modification)
+                except ValueError:
+                    print("Please enter an integer value!")
+                else:
+                    endurance, special_points = modify_special("Endurance", endurance_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
+            case 4:
+                # Charisma
+                print("Modifying Charisma.")
+                stat_modification = input("Enter amount to modify by: ")
+                try:
+                    stat_modification = int(stat_modification)
+                except ValueError:
+                    print("Please enter an integer value!")
+                else:
+                   charisma, special_points = modify_special("Charisma", charisma_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
+            case 5:
+                # Intelligence
+                print("Modifying Intelligence.")
+                stat_modification = input("Enter amount to modify by: ")
+                try:
+                    stat_modification = int(stat_modification)
+                except ValueError:
+                    print("Please enter an integer value!")
+                else:
+                    intelligence, special_points = modify_special("Intelligence", intelligence_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
+            case 6:
+                # Agility
+                print("Modifying Agility.")
+                stat_modification = input("Enter amount to modify by: ")
+                try:
+                    stat_modification = int(stat_modification)
+                except ValueError:
+                    print("Please enter an integer value!")
+                else:
+                    agility, special_points = modify_special("Agility", agility_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
+            case 7:
+                # Luck
+                print("Modifying Luck.")
+                stat_modification = input("Enter amount to modify by: ")
+                try:
+                    stat_modification = int(stat_modification)
+                except ValueError:
+                    print("Please enter an integer value!")
+                else:
+                    luck, special_points = modify_special("Luck", luck_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
+            case _:
+                print("Invalid Stat for Match Statement!")
+                print("Breaking to end loop!")
+                return
 
 def calculate_special_modifiers():
     pass
