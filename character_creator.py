@@ -128,14 +128,14 @@ def main():
     # Using the text value rather than the integer to prevent
     # bugs if more species are added, shifting where Human is
     # on the list
-    if species_list[species] = "Human":
+    if species_list[species] == "Human":
         special_points += 2
         tags_left += 2
     # The Worker subspecies of Synths (synthetic humans) get a choice on
     # whether to tag Science or Barter.
-    if species_list[species] = "Gen. 2 Worker Synth":
+    if species_list[species] == "Gen. 2 Worker Synth":
         worker_synth_tag_select()
-    if species_list[species] = "Gen. 3 Worker Synth":
+    if species_list[species] == "Gen. 3 Worker Synth":
         worker_synth_tag_select()
     # assign S.P.E.C.I.A.L. points to stats
     distribute_special()
