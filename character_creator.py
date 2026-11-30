@@ -479,6 +479,8 @@ def calculate_special_modifiers():
     global intelligence_modifier
     global agility_modifier
     global luck_modifier
+    # Formula for calculating stat modifiers
+    # Is the stat - 5
     strength_modifier = strength - 5
     perception_modifier = perception - 5
     endurance_modifier = endurance - 5
@@ -487,17 +489,14 @@ def calculate_special_modifiers():
     agility_modifier = agility - 5
     luck_modifier = luck - 5
 
-def skill_tagged_or_not(skill_tagged, skill_name):
-    if skill_tagged == True:
-        return(f"[*] {skill_name}")
-    elif skill_tagged == False:
-        return(f"[ ] {skill_name}")
-
-def stat_tagged_or_not(stat_tagged, stat_name):
-    if stat_tagged == True:
-        return(f"[*] {stat_name}")
-    elif stat_tagged == False:
-        return(f"[ ] {stat_name}")
+def tagged_or_not(tagged):
+    # Used when printing skills and stats to the console
+    # Tagged skills and stats are marked with [*],
+    # Untagged skills/ stats are marked with [ ].
+    if tagged == True:
+        return(f"[*]")
+    elif tagged == False:
+        return(f"[ ]")
 
 def toggle_tag_skill(skill_tagged, skill_locked, skill_name, tags_left):
     if skill_locked == False:
@@ -529,20 +528,20 @@ def distribute_skill_tags():
     global tags_left
     while True:
         print_header()
-        print(f"[0]: {skill_tagged_or_not(melee_tagged, "Melee Weapons")}")
-        print(f"[1]: {skill_tagged_or_not(energy_tagged, "Energy Weapons")}")
-        print(f"[2]: {skill_tagged_or_not(explosives_tagged, "Explosives")}")
-        print(f"[3]: {skill_tagged_or_not(lockpick_tagged, "Lockpick")}")
-        print(f"[4]: {skill_tagged_or_not(big_guns_tagged, "Big Guns")}")
-        print(f"[5]: {skill_tagged_or_not(survival_tagged, "Survival")}")
-        print(f"[6]: {skill_tagged_or_not(unarmed_tagged, "Unarmed")}")
-        print(f"[7]: {skill_tagged_or_not(barter_tagged, "Barter")}")
-        print(f"[8]: {skill_tagged_or_not(speech_tagged, "Speech")}")
-        print(f"[9]: {skill_tagged_or_not(medicine_tagged, "Medicine")}")
-        print(f"[10]: {skill_tagged_or_not(repair_tagged, "Repair")}")
-        print(f"[11]: {skill_tagged_or_not(science_tagged, "Science")}")
-        print(f"[12]: {skill_tagged_or_not(small_guns_tagged, "Small Guns")}")
-        print(f"[13]: {skill_tagged_or_not(sneak_tagged, "Sneak")}")
+        print(f"[0]: {tagged_or_not(melee_tagged)} Melee Weapons")
+        print(f"[1]: {tagged_or_not(energy_tagged)} Energy Weapons")
+        print(f"[2]: {tagged_or_not(explosives_tagged)} Explosives")
+        print(f"[3]: {tagged_or_not(lockpick_tagged)} Lockpick")
+        print(f"[4]: {tagged_or_not(big_guns_tagged)} Big Guns")
+        print(f"[5]: {tagged_or_not(survival_tagged)} Survival")
+        print(f"[6]: {tagged_or_not(unarmed_tagged)} Unarmed")
+        print(f"[7]: {tagged_or_not(barter_tagged)} Barter")
+        print(f"[8]: {tagged_or_not(speech_tagged)} Speech")
+        print(f"[9]: {tagged_or_not(medicine_tagged)} Medicine")
+        print(f"[10]: {tagged_or_not(repair_tagged)} Repair")
+        print(f"[11]: {tagged_or_not(science_tagged)} Science")
+        print(f"[12]: {tagged_or_not(small_guns_tagged)} Small Guns")
+        print(f"[13]: {tagged_or_not(sneak_tagged)} Sneak")
         print("Tagged skills recieve a bonus")
         print("to their starting rank")
         print(f"Skill Tags remaining: {tags_left}.")
@@ -598,20 +597,20 @@ def distribute_skill_tags():
                         sneak_tagged, tags_left = toggle_tag_skill(sneak_tagged, sneak_locked, "Sneak", tags_left)
         if tags_left == 0:
             print_header()
-            print(f"[0]: {skill_tagged_or_not(melee_tagged, "Melee Weapons")}")
-            print(f"[1]: {skill_tagged_or_not(energy_tagged, "Energy Weapons")}")
-            print(f"[2]: {skill_tagged_or_not(explosives_tagged, "Explosives")}")
-            print(f"[3]: {skill_tagged_or_not(lockpick_tagged, "Lockpick")}")
-            print(f"[4]: {skill_tagged_or_not(big_guns_tagged, "Big Guns")}")
-            print(f"[5]: {skill_tagged_or_not(survival_tagged, "Survival")}")
-            print(f"[6]: {skill_tagged_or_not(unarmed_tagged, "Unarmed")}")
-            print(f"[7]: {skill_tagged_or_not(barter_tagged, "Barter")}")
-            print(f"[8]: {skill_tagged_or_not(speech_tagged, "Speech")}")
-            print(f"[9]: {skill_tagged_or_not(medicine_tagged, "Medicine")}")
-            print(f"[10]: {skill_tagged_or_not(repair_tagged, "Repair")}")
-            print(f"[11]: {skill_tagged_or_not(science_tagged, "Science")}")
-            print(f"[12]: {skill_tagged_or_not(small_guns_tagged, "Small Guns")}")
-            print(f"[13]: {skill_tagged_or_not(sneak_tagged, "Sneak")}")
+            print(f"[0]: {tagged_or_not(melee_tagged)} Melee Weapons")
+            print(f"[1]: {tagged_or_not(energy_tagged)} Energy Weapons")
+            print(f"[2]: {tagged_or_not(explosives_tagged)} Explosives")
+            print(f"[3]: {tagged_or_not(lockpick_tagged)} Lockpick")
+            print(f"[4]: {tagged_or_not(big_guns_tagged)} Big Guns")
+            print(f"[5]: {tagged_or_not(survival_tagged)} Survival")
+            print(f"[6]: {tagged_or_not(unarmed_tagged)} Unarmed")
+            print(f"[7]: {tagged_or_not(barter_tagged)} Barter")
+            print(f"[8]: {tagged_or_not(speech_tagged)} Speech")
+            print(f"[9]: {tagged_or_not(medicine_tagged)} Medicine")
+            print(f"[10]: {tagged_or_not(repair_tagged)} Repair")
+            print(f"[11]: {tagged_or_not(science_tagged)} Science")
+            print(f"[12]: {tagged_or_not(small_guns_tagged)} Small Guns")
+            print(f"[13]: {tagged_or_not(sneak_tagged)} Sneak")
             print(f"Skill Tags remaining: {tags_left}.")
             while True:
                 tags_confirm = input("Confirm tagged skills? [Y/N]: ").strip().upper()
@@ -638,36 +637,36 @@ def print_character_sheet(species_list, backgrounds_list):
     print(f"Background: {backgrounds_list[background]}")
     print("")
     print("S.P.E.C.I.A.L. STATS:")
-    print(f"{stat_tagged_or_not(strength_tagged, strength)}: {strength}")
+    print(f"{tagged_or_not(strength_tagged)} Strength: {strength}")
     print(f"Strength Modifier: {strength_modifier}")
-    print(f"{stat_tagged_or_not(perception_tagged, perception)}: {perception}")
+    print(f"{tagged_or_not(perception_tagged)} Perception: {perception}")
     print(f"Perception Modifier: {perception_modifier}")
-    print(f"{stat_tagged_or_not(endurance_tagged, endurance)}: {endurance}")
+    print(f"{tagged_or_not(endurance_tagged)} Endurance: {endurance}")
     print(f"Endurance Modifier: {endurance_modifier}")
-    print(f"{stat_tagged_or_not(charisma_tagged, charisma)}: {charisma}")
+    print(f"{tagged_or_not(charisma_tagged)} Charisma: {charisma}")
     print(f"Charisma Modifier: {charisma_modifier}")
-    print(f"{stat_tagged_or_not(intelligence_tagged, intelligence)}: {intelligence}")
+    print(f"{tagged_or_not(intelligence_tagged)} Intelligence: {intelligence}")
     print(f"Intelligence Modifier: {intelligence_modifier}")
-    print(f"{stat_tagged_or_not(agility_tagged, agility)}: {agility}")
+    print(f"{tagged_or_not(agility_tagged)} Agility: {agility}")
     print(f"Agility Modifier: {agility_modifier}")
-    print(f"{stat_tagged_or_not(luck_tagged, luck)}: {luck}")
+    print(f"{tagged_or_not(luck_tagged)} Luck: {luck}")
     print(f"Luck Modifier: {luck_modifier}")
     print("")
     print("SKILLS:")
     print("")
-    print(f"{skill_tagged_or_not(melee_tagged, "Melee Weapons: ")}{melee}")
-    print(f"{skill_tagged_or_not(energy_tagged, "Energy Weapons: ")}{energy}")
-    print(f"{skill_tagged_or_not(explosives_tagged, "Explosives: ")}{explosives}")
-    print(f"{skill_tagged_or_not(lockpick_tagged, "Lockpick: ")}{lockpick}")
-    print(f"{skill_tagged_or_not(big_guns_tagged, "Big Guns: ")}{big_guns}")
-    print(f"{skill_tagged_or_not(survival_tagged, "Survival: ")}{survival}")
-    print(f"{skill_tagged_or_not(unarmed_tagged, "Unarmed: ")}{unarmed}")
-    print(f"{skill_tagged_or_not(barter_tagged, "Barter: ")}{barter}")
-    print(f"{skill_tagged_or_not(speech_tagged, "Speech: ")}{speech}")
-    print(f"{skill_tagged_or_not(medicine_tagged, "Medicine: ")}{medicine}")
-    print(f"{skill_tagged_or_not(repair_tagged, "Repair: ")}{repair}")
-    print(f"{skill_tagged_or_not(science_tagged, "Science: ")}{science}")
-    print(f"{skill_tagged_or_not(small_guns_tagged, "Small Guns: ")}{small_guns}")
-    print(f"{skill_tagged_or_not(sneak_tagged, "Sneak: ")}{sneak}")
+    print(f"{tagged_or_not(melee_tagged)} Melee Weapons: {melee}")
+    print(f"{tagged_or_not(energy_tagged)} Energy Weapons: {energy}")
+    print(f"{tagged_or_not(explosives_tagged)} Explosives: {explosives}")
+    print(f"{tagged_or_not(lockpick_tagged)} Lockpick: {lockpick}")
+    print(f"{tagged_or_not(big_guns_tagged)} Big Guns: {big_guns}")
+    print(f"{tagged_or_not(survival_tagged)} Survival: {survival}")
+    print(f"{tagged_or_not(unarmed_tagged)} Unarmed: {unarmed}")
+    print(f"{tagged_or_not(barter_tagged)} Barter: {barter}")
+    print(f"{tagged_or_not(speech_tagged)} Speech: {speech}")
+    print(f"{tagged_or_not(medicine_tagged)} Medicine: {medicine}")
+    print(f"{tagged_or_not(repair_tagged)} Repair: {repair}")
+    print(f"{tagged_or_not(science_tagged)} Science: {science}")
+    print(f"{tagged_or_not(small_guns_tagged)} Small Guns: {small_guns}")
+    print(f"{tagged_or_not(sneak_tagged)} Sneak: {sneak}")
 
 main()
