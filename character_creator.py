@@ -137,6 +137,7 @@ def main():
         worker_synth_tag_select()
     if species_list[species] == "Gen. 3 Worker Synth":
         worker_synth_tag_select()
+    print_header()
     # assign S.P.E.C.I.A.L. points to stats
     distribute_special()
     #Update special modifiers now that special has been distributed
@@ -173,9 +174,17 @@ def input_species_choice(species_list):
             if species_choice <= len(species_list):
                 # -1 indicates a random choice
                 if species_choice == -1:
-                    return random.randint(0, len(species_list))
+                    # Confirm the user intended to select random
+                    print("You selected [-1]: Random.")
+                    species_confirm = input("Is that correct? [Y/N]:")
+                    if species_confirm.strip().upper() == "Y":
+                        return random.randint(0, len(species_list))
                 else :
-                    return species_choice
+                    # Confirm the user selected the intended species
+                    print(f"You selected [{species_choice}]: {species_list[species_choice]}.")
+                    species_confirm = input("Is that correct? [Y/N]:")
+                    if species_confirm.strip().upper() == "Y":
+                        return species_choice
             else:
                 print("Please enter a valid choice!")
 
