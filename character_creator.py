@@ -172,6 +172,7 @@ def main():
     #Vault dwellers recieve a random side effect with their perk
     if backgrounds_list[background] == "Vault Dweller":
         side_effect = generate_vault_dweller_side_effect()
+    add_background_tags(backgrounds_list[background])
     # Selecting a tagged skill/ tagged skills
     distribute_skill_tags()
     # Calculate the ranks of all skills
@@ -267,6 +268,131 @@ def input_background_choice(backgrounds_list):
                         return background_choice
             else:
                 print("Please enter a valid choice!")
+
+def add_background_tags(background):
+    # Each background gives one tag skill and two tag stats
+    # More or less unique to that background.
+    # Using global tagged varaibles
+    # S.P.E.C.I.A.L. Stats
+    global strength_tagged
+    global perception_tagged
+    global endurance_tagged
+    global charisma_tagged
+    global intelligence_tagged
+    global agility_tagged
+    global luck_tagged
+    # Skills
+    global melee_tagged
+    global energy_tagged
+    global explosives_tagged
+    global lockpick_tagged
+    global big_guns_tagged
+    global survival_tagged
+    global unarmed_tagged
+    global barter_tagged
+    global speech_tagged
+    global medicine_tagged
+    global repair_tagged
+    global science_tagged
+    global small_guns_tagged
+    global sneak_tagged
+
+    match background:
+        case "Addict":
+            melee_tagged = True
+            endurance_tagged = True
+            luck_tagged = True
+        case "City Dweller":
+            speech_tagged = True
+            charisma_tagged = True
+            intelligence_tagged = True
+        case "Doctor":
+            medicine_tagged = True
+            endurance_tagged = True
+            intelligence_tagged = True
+        case "Farmer":
+            survival_tagged = True
+            endurance_tagged = True
+            charisma_tagged = True
+        case "Follower":
+            speech_tagged = True
+            endurance_tagged = True
+            luck_tagged = True
+        case "Gang Member":
+            small_guns_tagged = True
+            charisma_tagged = True
+            agility_tagged = True
+        case "Greaser":
+            unarmed_tagged = True
+            strength_tagged = True
+            charisma_tagged = True
+        case "Hunter":
+            small_guns_tagged = True
+            perception_tagged = True
+            agility_tagged = True
+        case "Infiltrator":
+            speech_tagged = True
+            charisma_tagged = True
+            luck_tagged = True
+        case "Investigator":
+            speech_tagged = True
+            perception_tagged = True
+            intelligence_tagged = True
+        case "Mechanic":
+            repair_tagged = True
+            strength_tagged = True
+            intelligence_tagged = True
+        case "Mercenary":
+            small_guns_tagged = True
+            strength_tagged = True
+            endurance_tagged = True
+        case "Merchant":
+            barter_tagged = True
+            charisma_tagged = True
+            luck_tagged = True
+        case "Raider":
+            explosives_tagged = True
+            endurance_tagged = True
+            agility_tagged = True
+        case "Scavver":
+            barter_tagged = True
+            strength_tagged = True
+            luck_tagged = True
+        case "Scientist":
+            science_tagged = True
+            intelligence_tagged = True
+            luck_tagged = True
+        case "Settler":
+            survival_tagged = True
+            endurance_tagged = True
+            intelligence_tagged = True
+        case "Soldier":
+            energy_tagged = True
+            strength_tagged = True
+            perception_tagged = True
+        case "Thief":
+            lockpick_tagged = True
+            perception_tagged = True
+            agility_tagged = True
+        case "Tribal":
+            survival_tagged = True
+            perception_tagged = True
+            endurance_tagged = True
+        case "Vault Dweller":
+            speech_tagged = True
+            charisma_tagged = True
+            intelligence_tagged = True
+        case "War Survivor":
+            sneak_tagged = True
+            agility_tagged = True
+            luck_tagged = True
+        case _:
+            # Homebrew Background Handling
+            add_homebrew_background_tags()
+
+def add_homebrew_background_tags():
+    pass
+
 
 def worker_synth_tag_select(species_name):
     global barter_tagged
