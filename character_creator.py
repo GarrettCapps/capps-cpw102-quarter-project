@@ -258,11 +258,14 @@ def worker_synth_tag_select(species_name):
 
 
 def generate_vault_dweller_side_effect():
+    # Populate side effects list from file
     with open("side_effects.txt", "r") as file:
             side_effects = [line.strip() for line in file.readlines()]
-    print("Vault Dwellers have a random side effect from their")
-    print("Vault and its experiment. You rolled:")
+    print("Vault Dwellers have a random side effect from")
+    print("their Vault and its experiment. You rolled:")
+    # Randomly select side effect
     random_side_effect = random.randint(0, len(side_effects))
+    # Print to user
     print(f"[{random_side_effect}]: {side_effects[random_side_effect]}")
     return random_side_effect
 
@@ -299,6 +302,7 @@ def modify_special(stat, stat_minimum, stat_maximum, stat_change, special_points
     return stat, special_points
 
 def distribute_special():
+    # Use global S.P.E.C.I.A.L. stat variables
     global strength
     global perception
     global endurance
@@ -421,8 +425,6 @@ def distribute_special():
                     # Reset S.P.E.C.I.A.L.
                     break
 
-        
-        
 def calculate_special_modifiers():
     pass
 
