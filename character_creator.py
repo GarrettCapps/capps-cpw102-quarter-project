@@ -288,6 +288,14 @@ def add_species_bonuses(species_name):
     global agility
     global luck
     global special_points
+    # S.P.E.C.I.A.L. Stat bonuses can not be removed
+    global strength_minimum
+    global perception_minimum
+    global endurance_minimum
+    global charisma_minimum
+    global intelligence_minimum
+    global agility_minimum
+    global luck_minimum
     # Skills
     global melee_tagged
     global energy_tagged
@@ -534,6 +542,14 @@ def add_species_bonuses(species_name):
         case _:
             # Homebrew species handling
             add_homebrew_species_bonuses()
+    # Update S.P.E.C.I.A.L. Stat minimums
+    strength_minimum = strength
+    perception_minimum = perception
+    endurance_minimum = endurance
+    charisma_minimum = charisma
+    intelligence_minimum = intelligence
+    agility_minimum = agility
+    luck_minimum = luck
 
 def add_homebrew_species_bonuses():
     pass
