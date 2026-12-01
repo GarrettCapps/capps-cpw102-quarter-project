@@ -941,13 +941,13 @@ def distribute_special():
     global special_points
     while True:
         print_header()
-        print(f"[1]: Strength: {strength}")
-        print(f"[2]: Perception: {perception}")
-        print(f"[3]: Endurance: {endurance}")
-        print(f"[4]: Charisma: {charisma}")
-        print(f"[5]: Intelligence: {intelligence}")
-        print(f"[6]: Agility: {agility}")
-        print(f"[7]: Luck: {luck}")
+        print(f"[0]: Strength: {strength}")
+        print(f"[1]: Perception: {perception}")
+        print(f"[2]: Endurance: {endurance}")
+        print(f"[3]: Charisma: {charisma}")
+        print(f"[4]: Intelligence: {intelligence}")
+        print(f"[5]: Agility: {agility}")
+        print(f"[6]: Luck: {luck}")
         print(f"S.P.E.C.I.A.L. Points remaining: {special_points}")
         while True:
             stat = input("Select a S.P.E.C.I.A.L. stat to modify: ")
@@ -956,10 +956,10 @@ def distribute_special():
             except ValueError:
                 print("Please enter a valid stat!")
             else:
-                if stat >= 1 and stat <= 7:
+                if stat >= 0 and stat <= 6:
                     break
         match stat:
-            case 1:
+            case 0:
                 # Strength
                 print("Modifying Strength.")
                 stat_change = input("Enter amount to modify by: ")
@@ -969,7 +969,7 @@ def distribute_special():
                     print("Please enter an integer value!")
                 else:
                     strength, special_points = modify_special(strength, strength_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
-            case 2:
+            case 1:
                 # Perception
                 print("Modifying Perception.")
                 stat_change = input("Enter amount to modify by: ")
@@ -979,7 +979,7 @@ def distribute_special():
                     print("Please enter an integer value!")
                 else:
                     perception, special_points = modify_special(perception, perception_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
-            case 3:
+            case 2:
                 # Endurance
                 print("Modifying Endurance.")
                 stat_change = input("Enter amount to modify by: ")
@@ -989,7 +989,7 @@ def distribute_special():
                     print("Please enter an integer value!")
                 else:
                     endurance, special_points = modify_special(endurance, endurance_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
-            case 4:
+            case 3:
                 # Charisma
                 print("Modifying Charisma.")
                 stat_change = input("Enter amount to modify by: ")
@@ -999,7 +999,7 @@ def distribute_special():
                     print("Please enter an integer value!")
                 else:
                    charisma, special_points = modify_special(charisma, charisma_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
-            case 5:
+            case 4:
                 # Intelligence
                 print("Modifying Intelligence.")
                 stat_change = input("Enter amount to modify by: ")
@@ -1009,7 +1009,7 @@ def distribute_special():
                     print("Please enter an integer value!")
                 else:
                     intelligence, special_points = modify_special(intelligence, intelligence_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
-            case 6:
+            case 5:
                 # Agility
                 print("Modifying Agility.")
                 stat_change = input("Enter amount to modify by: ")
@@ -1019,7 +1019,7 @@ def distribute_special():
                     print("Please enter an integer value!")
                 else:
                     agility, special_points = modify_special(agility, agility_minimum, SPECIAL_MAXIMUM, stat_change, special_points)
-            case 7:
+            case 6:
                 # Luck
                 print("Modifying Luck.")
                 stat_change = input("Enter amount to modify by: ")
