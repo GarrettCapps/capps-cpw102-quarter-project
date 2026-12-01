@@ -257,7 +257,9 @@ def input_species_choice(species_list):
                     print("You selected [-1]: Random.")
                     species_confirm = input("Is that correct? [Y/N]:")
                     if species_confirm.strip().upper() == "Y":
-                        return random.randint(0, len(species_list))
+                        species_choice = random.randint(0, len(species_list))
+                        print(f"Selected [{species_choice}]: {species_list[species_choice]}")
+                        return species_choice
                 else :
                     # Confirm the user selected the intended species
                     print(f"You selected [{species_choice}]: {species_list[species_choice]}.")
@@ -288,7 +290,9 @@ def input_background_choice(backgrounds_list):
                     print("You selected [-1]: Random.")
                     background_confirm = input("Is that correct? [Y/N]:")
                     if background_confirm.strip().upper() == "Y":
-                        return random.randint(0, len(backgrounds_list))
+                        background_choice = random.randint(0, len(backgrounds_list))
+                        print(f"Selected [{background_choice}]: {backgrounds_list[background_choice]}")
+                        return background_choice
                 else :
                     # Confirm the user selected the intended background
                     print(f"You selected [{background_choice}]: {backgrounds_list[background_choice]}.")
