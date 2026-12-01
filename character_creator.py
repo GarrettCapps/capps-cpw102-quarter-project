@@ -1257,7 +1257,7 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
     print(f"Rad Resistance: {rad_resistance}%")
     print(f"Speed: {speed}")
     print(f"Perks: {", ".join(perks_list)}")
-    if(species_list[species] == "Vault Dweller"):
+    if(backgrounds_list[background] == "Vault Dweller"):
         with open("side_effects.txt", "r") as file:
             side_effects_list = [line.strip() for line in file.readlines()]
         print(f"Side Effect: {side_effects_list[side_effect]}")
