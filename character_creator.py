@@ -1,3 +1,4 @@
+from pathlib import Path
 import random
 # Initialize global variables for tracking character information like stats,
 # skills, species/subspecies and background
@@ -101,8 +102,12 @@ repair_tagged = False
 science_tagged = False
 small_guns_tagged = False
 sneak_tagged = False
+# All characters get to choose one free tag skill
+# except humans, which get three.
+tags_left = 1
 # Tagged skills gain a bonus of +15 to their starting rank
 TAGGED_BONUS = 15
+
 
 # (Most) Species give tagged skills. Tagged skills given by species can not be untagged
 # and so their status being locked needs to be tracked
@@ -125,10 +130,6 @@ sneak_locked = False
 # Most species get 33 points. Humans get 35.
 # Track remaining points to distribute
 special_points = 33
-
-# All characters get to choose one free tag skill
-# except humans, which get three.
-tags_left = 1
 
 def main():
     # use the global variables
@@ -167,6 +168,17 @@ def main():
     # The Worker subspecies of Synths (synthetic humans) get a choice on
     # whether to tag Science or Barter.
     add_species_bonuses(species_list[species])
+    # The list of perks printed at the end of character creation
+    # Each species and background has its own list of perks
+    # In a seperate file, allowing the list to be edited.
+    perks_list = []
+    species_file_path = Path(f"perks/{species_list[species]}.txt")
+    if species_file_path.is_file() == True:
+        # Species is not homebrew
+        perks_list.append(add_to_perk_list(species_list[species]))
+    else:
+        # Species is homebrew
+        perks_list.append(add_homebrew_perks())
     # assign S.P.E.C.I.A.L. points to stats
     distribute_special()
     #Update S.P.E.C.I.A.L. modifiers now that S.P.E.C.I.A.L. has been distributed
@@ -196,16 +208,18 @@ def main():
     hit_points = calculate_hit_points(hit_dice, endurance_modifier)
     # Final output
     print_header()
-    print_character_sheet(species_list, backgrounds_list)
+    print_character_sheet(species_list, backgrounds_list, perks_list)
     print_footer()
 
 def print_header():
+    # Header modeled after Fallout's in-game terminals
     print("=====================================================")
     print("WELCOME TO ROBCO INDUSTRIES [TM] Termlink. RobcOS 1.0")
     print("    Vaults and Vertibirds Character Creator Mk. I    ")
     print("=====================================================")
 
 def print_footer():
+    # Footer modeled after Fallout's in-game terminals
     print("=====================================================")
     print("      ROBCO INDUSTRIES UNIFIED OPERATING SYSTEM      ")
     print("        COPYRIGHT 2075-2077 ROBCO INDUSTRIES         ")
@@ -442,7 +456,7 @@ def add_species_bonuses(species_name):
             unarmed_tagged = True
         case "Think Tank Robobrain":
             intelligence += 2
-            speed = 25
+            speed = 30
             hit_dice_count = 1
             hit_dice = 10
             rad_resistance = 50
@@ -677,11 +691,19 @@ def add_background_bonuses(background_name):
             luck_tagged = True
         case _:
             # Homebrew Background Handling
-            add_homebrew_background_tags()
+            add_homebrew_background_bonuses()
 
 def add_homebrew_background_bonuses():
     pass
 
+def add_to_perk_list(filename):
+    # Opens file for speciess or background's perk(s)
+    with open(f"{filename}.txt", "r") as file:
+        perks_list = [line.strip() for line in file.readlines()]
+    return perks_list
+
+def add_homebrew_perks():
+    pass
 
 def worker_synth_tag_select(species_name):
     global barter_tagged
@@ -1051,10 +1073,7 @@ def calculate_skill(skill, skill_tagged, related_stat):
         skill += TAGGED_BONUS
     return skill
     
-
-
-
-def print_character_sheet(species_list, backgrounds_list):
+def print_character_sheet(species_list, backgrounds_list, perks_list):
     print(f"Species: {species_list[species]}")
     print(f"Background: {backgrounds_list[background]}")
     print("")
@@ -1097,7 +1116,7 @@ def print_character_sheet(species_list, backgrounds_list):
     print(f"Hit Dice: {hit_dice_count}d{hit_dice}")
     print(f"Rad Resistance: {rad_resistance}%")
     print(f"Speed: {speed}")
+    print(f"Perks: {perks_list}")
     #print(f"Inventory: {inventory}")
-    #print(f"Perks: {perks_list}")
 
 main()
