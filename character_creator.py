@@ -178,7 +178,8 @@ def main():
         perks_list.extend(add_to_list("perks", species_list[species]))
     else:
         # Species is homebrew
-        perks_list.extend(add_homebrew_perks())
+        # perks_list.extend(add_homebrew_perks())
+        pass
     # assign S.P.E.C.I.A.L. points to stats
     distribute_special()
     #Update S.P.E.C.I.A.L. modifiers now that S.P.E.C.I.A.L. has been distributed
@@ -605,98 +606,227 @@ def add_background_bonuses(background_name):
     global science_tagged
     global small_guns_tagged
     global sneak_tagged
+    # Skill tags added by subspecies can not be removed
+    global melee_locked
+    global energy_locked
+    global explosives_locked
+    global lockpick_locked
+    global big_guns_locked
+    global survival_locked
+    global unarmed_locked
+    global barter_locked
+    global speech_locked
+    global medicine_locked
+    global repair_locked
+    global science_locked
+    global small_guns_locked
+    global sneak_locked
     # Used by Vault Dweller background
     global side_effect
+    # Allows for extra tags if a background and species overlap
+    global tags_left
 
     match background_name:
         case "Addict":
-            melee_tagged = True
+            if melee_tagged == False:
+                melee_tagged = True
+                melee_locked = True
+            else:
+                # If a background and species share a tagged skill,
+                # The user gets an extra free tag
+                tags_left += 1
+
             endurance_tagged = True
             luck_tagged = True
         case "City Dweller":
-            speech_tagged = True
+            if speech_tagged == False:
+                speech_tagged = True
+                speech_locked = True
+            else:
+                tags_left += 1
+            
             charisma_tagged = True
             intelligence_tagged = True
         case "Doctor":
-            medicine_tagged = True
+            if medicine_tagged == False:
+                medicine_tagged = True
+                medicine_locked = True
+            else:
+                tags_left += 1
+            
             endurance_tagged = True
             intelligence_tagged = True
         case "Farmer":
-            survival_tagged = True
+            if survival_tagged == False:
+                survival_tagged = True
+                survival_locked = True
+            else:
+                tags_left += 1
+            
             endurance_tagged = True
             charisma_tagged = True
         case "Follower":
-            speech_tagged = True
+            if speech_tagged == False:
+                speech_tagged = True
+                speech_locked = True
+            else:
+                tags_left += 1
+            
             endurance_tagged = True
             luck_tagged = True
         case "Gang Member":
-            small_guns_tagged = True
+            if small_guns_tagged == False:
+                small_guns_tagged = True
+                small_guns_locked = True
+            else:
+                tags_left += 1
+            
             charisma_tagged = True
             agility_tagged = True
         case "Greaser":
-            unarmed_tagged = True
+            if unarmed_tagged == False:
+                unarmed_tagged = True
+                unarmed_locked = True
+            else:
+                tags_left += 1
+            
             strength_tagged = True
             charisma_tagged = True
         case "Hunter":
-            small_guns_tagged = True
+            if small_guns_tagged == False:
+                small_guns_tagged = True
+                small_guns_locked = True
+            else:
+                tags_left += 1
+            
             perception_tagged = True
             agility_tagged = True
         case "Infiltrator":
-            speech_tagged = True
+            if speech_tagged == False:
+                speech_tagged = True
+                speech_locked = True
+            else:
+                tags_left += 1
+            
             charisma_tagged = True
             luck_tagged = True
         case "Investigator":
-            speech_tagged = True
+            if speech_tagged == False:
+                speech_tagged = True
+                speech_locked = True
+            else:
+                tags_left += 1
+            
             perception_tagged = True
             intelligence_tagged = True
         case "Mechanic":
-            repair_tagged = True
+            if repair_tagged ==  False:
+                repair_tagged = True
+                repair_locked = True
+            else:
+                tags_left += 1
+            
             strength_tagged = True
             intelligence_tagged = True
         case "Mercenary":
-            small_guns_tagged = True
+            if small_guns_tagged == False:
+                small_guns_tagged = True
+                small_guns_locked = True
+            else:
+                tags_left += 1
+            
             strength_tagged = True
             endurance_tagged = True
         case "Merchant":
-            barter_tagged = True
+            if barter_tagged == False:
+                barter_tagged = True
+                barter_locked = True
+            else:
+                tags_left += 1
+            
             charisma_tagged = True
             luck_tagged = True
         case "Raider":
-            explosives_tagged = True
+            if explosives_tagged == False:
+                explosives_tagged = True
+                explosives_locked = True
+            else:
+                tags_left += 1
+            
             endurance_tagged = True
             agility_tagged = True
         case "Scavver":
-            barter_tagged = True
+            if barter_tagged == False:
+                barter_tagged = True
+                barter_locked = True
+            else:
+                tags_left += 1
+            
             strength_tagged = True
             luck_tagged = True
         case "Scientist":
-            science_tagged = True
+            if science_tagged == False:
+                science_tagged = True
+                science_locked = True
+            else:
+                tags_left += 1
+            
             intelligence_tagged = True
             luck_tagged = True
         case "Settler":
-            survival_tagged = True
+            if survival_tagged == False:
+                survival_tagged = True
+                survival_locked = True
+            else:
+                tags_left += 1
+            
             endurance_tagged = True
             intelligence_tagged = True
         case "Soldier":
-            energy_tagged = True
+            if energy_tagged == False:
+                energy_tagged = True
+                energy_locked = True
+            else:
+                tags_left += 1
+            
             strength_tagged = True
             perception_tagged = True
         case "Thief":
-            lockpick_tagged = True
+            if lockpick_tagged == False:
+                lockpick_tagged = True
+                lockpick_locked = True
+            else:
+                tags_left += 1
+            
             perception_tagged = True
             agility_tagged = True
         case "Tribal":
-            survival_tagged = True
+            if survival_tagged == False:
+                survival_tagged = True
+                survival_locked = True
+            else:
+                tags_left += 1
+            
             perception_tagged = True
             endurance_tagged = True
         case "Vault Dweller":
-            speech_tagged = True
+            if speech_tagged == False:
+                speech_tagged = True
+                speech_locked = True
+            else:
+                tags_left += 1
+            
             charisma_tagged = True
             intelligence_tagged = True
             # Vault Dwellers get a random side effect as part of their perk
             side_effect = generate_vault_dweller_side_effect()
         case "War Survivor":
-            sneak_tagged = True
+            if sneak_tagged == False:
+                sneak_tagged = True
+                sneak_locked = True
+            else:
+                tags_left += 1
+            
             agility_tagged = True
             luck_tagged = True
         case _:
