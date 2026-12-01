@@ -883,13 +883,13 @@ def worker_synth_tag_select(species_name):
 def generate_vault_dweller_side_effect():
     # Populate side effects list from file
     with open("side_effects.txt", "r") as file:
-            side_effects = [line.strip() for line in file.readlines()]
+            side_effects_list = [line.strip() for line in file.readlines()]
     print("Vault Dwellers have a random side effect from")
     print("their Vault and its experiment. You rolled:")
     # Randomly select side effect
-    random_side_effect = random.randint(0, len(side_effects))
+    random_side_effect = random.randint(0, len(side_effects_list))
     # Print to user
-    print(f"[{random_side_effect}]: {side_effects[random_side_effect]}")
+    print(f"[{random_side_effect}]: {side_effects_list[random_side_effect]}")
     # Save for printing at the end
     return random_side_effect
 
@@ -1257,6 +1257,10 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
     print(f"Rad Resistance: {rad_resistance}%")
     print(f"Speed: {speed}")
     print(f"Perks: {", ".join(perks_list)}")
+    if(species_list[species] == "Vault Dweller"):
+        with open("side_effects.txt", "r") as file:
+            side_effects_list = [line.strip() for line in file.readlines()]
+        print(f"Side Effect: {side_effects_list[side_effect]}")
     print(f"Inventory: {", ".join(inventory)}")
 
 main()
