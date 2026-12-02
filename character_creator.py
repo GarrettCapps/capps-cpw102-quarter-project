@@ -3,6 +3,7 @@ import random
 # Initialize global variables for tracking character information like stats,
 # skills, species/subspecies and background
 # these are made global so that multiple functions can reference and modify them
+# Rather than pass twentry variables back and forth
 
 species = 0
 background = 0
@@ -581,8 +582,178 @@ def add_species_bonuses(species_name):
     luck_minimum = luck
 
 def add_homebrew_species_bonuses():
-    pass
-
+    # S.P.E.C.I.A.L. Stats
+    global strength
+    global perception
+    global endurance
+    global charisma
+    global intelligence
+    global agility
+    global luck
+    global special_points
+    # S.P.E.C.I.A.L. Stat bonuses can not be removed
+    global strength_minimum
+    global perception_minimum
+    global endurance_minimum
+    global charisma_minimum
+    global intelligence_minimum
+    global agility_minimum
+    global luck_minimum
+    # Skills
+    global tags_left
+    # Skill tags added by subspecies can not be removed
+    global melee_locked
+    global energy_locked
+    global explosives_locked
+    global lockpick_locked
+    global big_guns_locked
+    global survival_locked
+    global unarmed_locked
+    global barter_locked
+    global speech_locked
+    global medicine_locked
+    global repair_locked
+    global science_locked
+    global small_guns_locked
+    global sneak_locked
+    # Other stats affected by species
+    global speed
+    global hit_dice_count
+    global hit_dice
+    global rad_resistance
+    print_header()
+    print("Homebrew species detected!")
+    # S.P.E.C.I.A.L. Stat bonuses
+    while True:
+        print("[0]: Strength")
+        print("[1]: Perception")
+        print("[2]: Endurance")
+        print("[3]: Charisma")
+        print("[4]: Intelligence")
+        print("[5]: Agility")
+        print("[6]: Luck")
+        print("[7]: Finish")
+        while True:
+            stat_to_modify = input("Enter a S.P.E.C.I.A.L. stat to give a bonus to or [7] to finish: ")
+            try:
+                stat_to_modify = int(stat_to_modify)
+            except ValueError:
+                print("Please enter an integer value!")
+            else:
+                # Verify that input is a valid stat
+                if stat_to_modify >= 0 and stat_to_modify <= 7:
+                    break
+                else:
+                    print("Please enter a valid stat!")
+        while True:
+            amount_to_modify = input("Is the bonus [1] or [2]? ")
+            # Verify that input is an integer
+            try:
+                amount_to_modify = int(amount_to_modify)
+            except ValueError:
+                print("Please enter an integer value!")
+            else:
+                # Verify that input is a valid amount
+                if amount_to_modify == 1 or amount_to_modify == 2:
+                    break
+                else:
+                    print("Please enter a valid bonus!")
+        match stat_to_modify:
+            case 0:
+                #Strength
+                if strength + amount_to_modify <= SPECIAL_MAXIMUM:
+                    # Adding
+                    strength += amount_to_modify
+                    strength_minimum += amount_to_modify
+                else:
+                    # Adding too much
+                    strength = SPECIAL_MAXIMUM
+                    strength_minimum = SPECIAL_MAXIMUM
+            case 1:
+                # Perception
+                if perception + amount_to_modify <= SPECIAL_MAXIMUM:
+                    # Adding
+                    perception += amount_to_modify
+                    perception_minimum += amount_to_modify
+                else:
+                    # Adding too much
+                    perception = SPECIAL_MAXIMUM
+                    perception_minimum = SPECIAL_MAXIMUM
+            case 2:
+                # Endurance
+                if endurance + amount_to_modify <= SPECIAL_MAXIMUM:
+                    # Adding
+                    endurance += amount_to_modify
+                    endurance_minimum += amount_to_modify
+                else:
+                    # Adding too much
+                    endurance = SPECIAL_MAXIMUM
+                    endurance_minimum = SPECIAL_MAXIMUM
+            case 3:
+                # Charisma
+                if charisma + amount_to_modify <= SPECIAL_MAXIMUM:
+                    # Adding
+                    charisma += amount_to_modify
+                    charisma_minimum += amount_to_modify
+                else:
+                    # Adding too much
+                    charisma = SPECIAL_MAXIMUM
+                    charisma_minimum = SPECIAL_MAXIMUM
+            case 4:
+                # Intelligence
+                if intelligence + amount_to_modify <= SPECIAL_MAXIMUM:
+                    # Adding
+                    intelligence += amount_to_modify
+                    intelligence_minimum += amount_to_modify
+                else:
+                    # Adding too much
+                    intelligence = SPECIAL_MAXIMUM
+                    intelligence_minimum = SPECIAL_MAXIMUM
+            case 5:
+                # Agility
+                if agility + amount_to_modify <= SPECIAL_MAXIMUM:
+                    # Adding
+                    agility += amount_to_modify
+                    agility_minimum += amount_to_modify
+                else:
+                    # Adding too much
+                    agility = SPECIAL_MAXIMUM
+                    agility_minimum = SPECIAL_MAXIMUM
+            case 6:
+                # Luck
+                if luck + amount_to_modify <= SPECIAL_MAXIMUM:
+                    # Adding
+                    luck += amount_to_modify
+                    luck_minimum += amount_to_modify
+                else:
+                    # Adding too much
+                    luck = SPECIAL_MAXIMUM
+                    luck_minimum = SPECIAL_MAXIMUM
+            case 7:
+                # No (more) bonuses
+                break
+    # Rather than ask the user now, simply give them
+    # an extra free tag for their species
+    tags_left += 1
+    # Input speed
+    while True:
+        speed_input = input("Please enter your species' base Speed in feet:")
+        # Verify input is an integer
+        try:
+            speed_input = int(speed_input)
+        except ValueError:
+            print("Please enter an integer value!")
+        else:
+            # Verify input is valid
+            if speed_input > 0:
+                if(speed_input % 5 == 0):
+                    break
+                else:
+                    print("Speed must be divisible by 5!")
+            else:
+                print("Speed must be positive!")
+    speed = speed_input
+    
 def add_background_bonuses(background_name):
     # Each background gives one tag skill and two tag stats
     # More or less unique to that background.
@@ -940,6 +1111,10 @@ def distribute_special():
     global luck
     global special_points
     while True:
+        if strength + perception + endurance + charisma + intelligence + agility + luck == 70:
+            # If all S.P.E.C.I.A.L. stats are 10, end the loop early
+            special_points = 0
+            break
         print_header()
         print(f"[0]: Strength: {strength}")
         print(f"[1]: Perception: {perception}")
