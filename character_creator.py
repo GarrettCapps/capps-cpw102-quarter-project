@@ -168,12 +168,18 @@ def main():
     species = input_species_choice(species_list)
     # The Worker subspecies of Synths (synthetic humans) get a choice on
     # whether to tag Science or Barter.
-    add_species_bonuses(species_list[species])
+    try:
+        add_species_bonuses(species_list[species])
+    except IndexError:
+        add_homebrew_species_bonuses()
     # The list of perks printed at the end of character creation
     # Each species and background has its own list of perks
     # In a seperate file, allowing the list to be edited.
     perks_list = []
-    species_file_path = Path(f"perks/{species_list[species]}.txt")
+    try:
+        species_file_path = Path(f"perks/{species_list[species]}.txt")
+    except IndexError:
+        species_file_path = Path(f"perks/homebrew.txt")
     if species_file_path.is_file() == True:
         # Species is not homebrew
         perks_list.extend(add_to_list("perks", species_list[species]))
@@ -245,26 +251,33 @@ def input_species_choice(species_list):
         for i in range(len(species_list)):
                 # Number each choice
                 print(f"[{i}]: {species_list[i]}")
+        print(f"[{len(species_list) + 1}]: Homebrew")
         try:
             species_choice = int(input("Select a species: "))
         except ValueError: # prevent non-integer input
             print("Please enter an integer value!")
         else:
             #only return a valid value
-            if species_choice <= len(species_list):
+            if species_choice <= len(species_list) + 1:
                 # -1 indicates a random choice
                 if species_choice == -1:
                     # Confirm the user intended to select random
                     print("You selected [-1]: Random.")
-                    species_confirm = input("Is that correct? [Y/N]:")
+                    species_confirm = input("Is that correct? [Y/N]: ")
                     if species_confirm.strip().upper() == "Y":
                         species_choice = random.randint(0, len(species_list))
                         print(f"Selected [{species_choice}]: {species_list[species_choice]}")
                         return species_choice
+                elif species_choice == len(species_list) + 1:
+                    # Homebrew Species not added to species file
+                    print(f"You selected [{species_choice}]: Homebrew.")
+                    species_confirm = input("Is that correct? [Y/N]: ")
+                    if species_confirm.strip().upper() == "Y":
+                        return species_choice
                 else :
                     # Confirm the user selected the intended species
                     print(f"You selected [{species_choice}]: {species_list[species_choice]}.")
-                    species_confirm = input("Is that correct? [Y/N]:")
+                    species_confirm = input("Is that correct? [Y/N]: ")
                     if species_confirm.strip().upper() == "Y":
                         return species_choice
             else:
@@ -289,7 +302,7 @@ def input_background_choice(backgrounds_list):
                 if background_choice == -1:
                     # Confirm the user intended to select random
                     print("You selected [-1]: Random.")
-                    background_confirm = input("Is that correct? [Y/N]:")
+                    background_confirm = input("Is that correct? [Y/N]: ")
                     if background_confirm.strip().upper() == "Y":
                         background_choice = random.randint(0, len(backgrounds_list))
                         print(f"Selected [{background_choice}]: {backgrounds_list[background_choice]}")
@@ -297,7 +310,7 @@ def input_background_choice(backgrounds_list):
                 else :
                     # Confirm the user selected the intended background
                     print(f"You selected [{background_choice}]: {backgrounds_list[background_choice]}.")
-                    background_confirm = input("Is that correct? [Y/N]:")
+                    background_confirm = input("Is that correct? [Y/N]: ")
                     if background_confirm.strip().upper() == "Y":
                         return background_choice
             else:
@@ -590,7 +603,6 @@ def add_homebrew_species_bonuses():
     global intelligence
     global agility
     global luck
-    global special_points
     # S.P.E.C.I.A.L. Stat bonuses can not be removed
     global strength_minimum
     global perception_minimum
@@ -601,21 +613,6 @@ def add_homebrew_species_bonuses():
     global luck_minimum
     # Skills
     global tags_left
-    # Skill tags added by subspecies can not be removed
-    global melee_locked
-    global energy_locked
-    global explosives_locked
-    global lockpick_locked
-    global big_guns_locked
-    global survival_locked
-    global unarmed_locked
-    global barter_locked
-    global speech_locked
-    global medicine_locked
-    global repair_locked
-    global science_locked
-    global small_guns_locked
-    global sneak_locked
     # Other stats affected by species
     global speed
     global hit_dice_count
@@ -623,8 +620,9 @@ def add_homebrew_species_bonuses():
     global rad_resistance
     print_header()
     print("Homebrew species detected!")
-    # S.P.E.C.I.A.L. Stat bonuses
+    # S.P.E.C.I.A.L. Stat bonus(es)
     while True:
+        # Loop to support multiple bonuses
         print("[0]: Strength")
         print("[1]: Perception")
         print("[2]: Endurance")
@@ -634,30 +632,39 @@ def add_homebrew_species_bonuses():
         print("[6]: Luck")
         print("[7]: Finish")
         while True:
-            stat_to_modify = input("Enter a S.P.E.C.I.A.L. stat to give a bonus to or [7] to finish: ")
-            try:
-                stat_to_modify = int(stat_to_modify)
-            except ValueError:
-                print("Please enter an integer value!")
-            else:
-                # Verify that input is a valid stat
-                if stat_to_modify >= 0 and stat_to_modify <= 7:
-                    break
+            # Loop for confirming intended input
+            while True:
+                # Loop for ensuring valid input
+                stat_to_modify = input("Enter a S.P.E.C.I.A.L. stat to give a bonus to or [7] to finish: ")
+                # Verify input is an integer
+                try:
+                    stat_to_modify = int(stat_to_modify)
+                except ValueError:
+                    print("Please enter an integer value!")
                 else:
-                    print("Please enter a valid stat!")
-        while True:
-            amount_to_modify = input("Is the bonus [1] or [2]? ")
-            # Verify that input is an integer
-            try:
-                amount_to_modify = int(amount_to_modify)
-            except ValueError:
-                print("Please enter an integer value!")
-            else:
-                # Verify that input is a valid amount
-                if amount_to_modify == 1 or amount_to_modify == 2:
-                    break
-                else:
-                    print("Please enter a valid bonus!")
+                    # Verify that input is a valid stat
+                    if stat_to_modify >= 0 and stat_to_modify <= 7:
+                        break
+                    else:
+                        print("Please enter a valid stat!")
+            if stat_to_modify != 7:
+                while True:
+                    # Loop for ensuring valid input
+                    amount_to_modify = input("Is the bonus [1] or [2]? ")
+                    # Verify that input is an integer
+                    try:
+                        amount_to_modify = int(amount_to_modify)
+                    except ValueError:
+                        print("Please enter an integer value!")
+                    else:
+                        # Verify that input is a valid amount
+                        if amount_to_modify == 1 or amount_to_modify == 2:
+                            break
+                        else:
+                            print("Please enter a valid bonus!")
+            confirm = input("Are you sure?[Y/N] ").strip().upper()
+            if confirm == "Y":
+                break
         match stat_to_modify:
             case 0:
                 #Strength
@@ -737,22 +744,86 @@ def add_homebrew_species_bonuses():
     tags_left += 1
     # Input speed
     while True:
-        speed_input = input("Please enter your species' base Speed in feet:")
-        # Verify input is an integer
-        try:
-            speed_input = int(speed_input)
-        except ValueError:
-            print("Please enter an integer value!")
-        else:
-            # Verify input is valid
-            if speed_input > 0:
-                if(speed_input % 5 == 0):
+        # Loop to confirm intended input
+        while True:
+            # Loop to confirm valid input
+            speed_input = input("Please enter your species' base Speed in feet: ")
+            # Verify input is an integer
+            try:
+                speed_input = int(speed_input)
+            except ValueError:
+                print("Please enter an integer value!")
+            else:
+                # Verify input is valid
+                if speed_input > 0:
+                    # V&V, like most D&D-derived systems, uses five foot square grids for combat
+                    if(speed_input % 5 == 0):
+                        break
+                    else:
+                        print("Speed must be divisible by 5!")
+                else:
+                    print("Speed must be positive!")
+        confirm = input(f"You entered {speed_input}. Are you sure?[Y/N] ").strip().upper()
+        if confirm == "Y":
+            break
+    speed = speed_input
+    # Input hit dice and hit dice count
+    # All species use 1, but supporting a hypothetical species with multiple
+    # takes little effort and prevents issues should such a species be used.
+    while True:
+        while True:
+            hit_dice_count_input = input("Please enter your species' Hit Dice count: ")
+            try:
+                hit_dice_count_input = int(hit_dice_count_input)
+            except ValueError:
+                print("Please enter an integer value!")
+            else:
+                if hit_dice_count_input >= 1:
                     break
                 else:
-                    print("Speed must be divisible by 5!")
+                    print("Hit Dice count must be greater than or equal to 1!")
+        # Input Hit Dice type
+        while True:
+            hit_dice_input = input("Please enter your species' Hit Dice type: ")
+            try:
+                hit_dice_input = int(hit_dice_input)
+            except ValueError:
+                print("Please enter an integer value!")
             else:
-                print("Speed must be positive!")
-    speed = speed_input
+                # Must use a valid type of dice.
+                # 100 is extremely unlikely, but d100s are used in the system
+                # and adding support for it does no harm
+                if hit_dice_input in [4,6,8,10,12,20,100]:
+                    break
+                else:
+                    print("Hit Dice must be a valid type of dice (4, 6, 8, 10, 12, 20, 100)!")
+        
+        confirm = input(f"You entered {hit_dice_count_input}d{hit_dice_input}. Are you sure?[Y/N] ").strip().upper()
+        if confirm == "Y":
+            break
+    hit_dice_count = hit_dice_count_input
+    hit_dice = hit_dice_input
+    # Input Rad resistance
+    while True:
+        while True:
+            rad_resistance_input = input("Please enter your species' Rad Resistance: ")
+            try:
+                rad_resistance_input = int(rad_resistance_input)
+            except ValueError:
+                print("Please enter an integer value!")
+            else:
+                # Must use a valid type of dice.
+                # 100 is extremely unlikely, but d100s are used in the system
+                # and adding support for it does no harm
+                if rad_resistance_input >= 0 and rad_resistance_input <= 100:
+                    break
+                else:
+                    print("Rad resistance must be between 0 and 100!")
+        confirm = input(f"You entered {rad_resistance_input}%. Are you sure?[Y/N] ").strip().upper()
+        if confirm == "Y":
+            break
+    rad_resistance = rad_resistance_input
+
     
 def add_background_bonuses(background_name):
     # Each background gives one tag skill and two tag stats
@@ -1393,7 +1464,10 @@ def calculate_skill(skill, skill_tagged, related_stat):
     return skill
     
 def print_character_sheet(species_list, backgrounds_list, perks_list, inventory):
-    print(f"Species: {species_list[species]}")
+    try:
+        print(f"Species: {species_list[species]}")
+    except IndexError:
+        print("Species: Homebrew")
     print(f"Background: {backgrounds_list[background]}")
     print("")
     print("S.P.E.C.I.A.L. STATS:")
@@ -1413,7 +1487,6 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
     print(f"Luck Modifier: {luck_modifier}")
     print("")
     print("SKILLS:")
-    print("")
     print(f"{tagged_or_not(melee_tagged)} Melee Weapons: {melee}")
     print(f"{tagged_or_not(energy_tagged)} Energy Weapons: {energy}")
     print(f"{tagged_or_not(explosives_tagged)} Explosives: {explosives}")
@@ -1430,7 +1503,6 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
     print(f"{tagged_or_not(sneak_tagged)} Sneak: {sneak}")
     print("")
     print("OTHER STATS:")
-    print("")
     print(f"Hit Points: {hit_points}")
     print(f"Hit Dice: {hit_dice_count}d{hit_dice}")
     print(f"Rad Resistance: {rad_resistance}%")
