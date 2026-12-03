@@ -179,14 +179,13 @@ def main():
     try:
         species_file_path = Path(f"perks/{species_list[species]}.txt")
     except IndexError:
-        species_file_path = Path(f"perks/homebrew.txt")
+        species_file_path = Path(f"perks/homebrew_species.txt")
     if species_file_path.is_file() == True:
         # Species is not homebrew
         perks_list.extend(add_to_list("perks", species_list[species]))
     else:
         # Species is homebrew
-        # perks_list.extend(add_homebrew_perks())
-        pass
+        perks_list.extend(add_homebrew_perks("species"))
     # assign S.P.E.C.I.A.L. points to stats
     distribute_special()
     #Update S.P.E.C.I.A.L. modifiers now that S.P.E.C.I.A.L. has been distributed
@@ -198,6 +197,17 @@ def main():
         add_background_bonuses(backgrounds_list[background])
     except IndexError:
         add_homebrew_background_bonuses()
+    # Backgrounds give one or more perks to characters
+    try:
+        background_perks_file_path = Path(f"perks/{backgrounds_list[background]}.txt")
+    except IndexError:
+        background_perks_file_path = Path(f"perks/homebrew_background.txt")
+    if background_perks_file_path.is_file() == True:
+        # Background is not homebrew
+        perks_list.extend(add_to_list("perks", backgrounds_list[background]))
+    else:
+        # Background is homebrew
+        perks_list.extend(add_homebrew_perks("background"))
     # Backgrounds give characters their starting inventories
     inventory = []
     try:
@@ -272,7 +282,7 @@ def input_species_choice(species_list):
                     print("You selected [-1]: Random.")
                     species_confirm = input("Is that correct? [Y/N]: ")
                     if species_confirm.strip().upper() == "Y":
-                        species_choice = random.randint(0, len(species_list))
+                        species_choice = random.randint(0, len(species_list) - 1)
                         print(f"Selected [{species_choice}]: {species_list[species_choice]}")
                         return species_choice
                 elif species_choice == len(species_list):
@@ -312,7 +322,7 @@ def input_background_choice(backgrounds_list):
                     print("You selected [-1]: Random.")
                     background_confirm = input("Is that correct? [Y/N]: ")
                     if background_confirm.strip().upper() == "Y":
-                        background_choice = random.randint(0, len(backgrounds_list))
+                        background_choice = random.randint(0, len(backgrounds_list) - 1)
                         print(f"Selected [{background_choice}]: {backgrounds_list[background_choice]}")
                         return background_choice
                 elif background_choice == len(backgrounds_list):
@@ -608,7 +618,7 @@ def add_species_bonuses(species_name):
     agility_minimum = agility
     luck_minimum = luck
 
-def add_homebrew_species_bonuses():
+def add_homebrew_species_bonuses(perks_list):
     # S.P.E.C.I.A.L. Stats
     global strength
     global perception
@@ -837,8 +847,7 @@ def add_homebrew_species_bonuses():
         if confirm == "Y":
             break
     rad_resistance = rad_resistance_input
-
-    
+   
 def add_background_bonuses(background_name):
     # Each background gives one tag skill and two tag stats
     # More or less unique to that background.
@@ -1093,7 +1102,7 @@ def add_background_bonuses(background_name):
             # Homebrew Background Handling
             add_homebrew_background_bonuses()
 
-def add_homebrew_background_bonuses():
+def add_homebrew_background_bonuses(perks_list):
     # S.P.E.C.I.A.L. Stats tagged variables
     global strength_tagged
     global perception_tagged
@@ -1169,8 +1178,8 @@ def add_homebrew_background_bonuses():
     # As with homebrew races, rather than inputting a background tag skill
     # From the user, instead give them an additional tag skill
     tags_left += 1
+    perks_list.extend(add_homebrew_perks("background"))
         
-
 def add_to_list(file_path, filename):
     # Opens file for species's or background's perk(s)
     # Or background's inventory before returning the
@@ -1179,9 +1188,17 @@ def add_to_list(file_path, filename):
         created_list = [line.strip() for line in file.readlines()]
     return created_list
 
-def add_homebrew_perks():
-    pass
-
+def add_homebrew_perks(species_or_class):
+    perks_list = []
+    while True:
+        next_perk = input(f"Enter the next perk for your {species_or_class}. Enter STOP to finish: ")
+        if next_perk.strip().upper() != "STOP":
+            confirm =input(f"You entered {next_perk}. Is that correct?[Y/N] ").strip().upper()
+            if confirm == "Y":
+                perk_list.append(next_perk)
+        else:
+            return perks_list
+                
 def worker_synth_tag_select(species_name):
     global barter_tagged
     global barter_locked
@@ -1216,7 +1233,6 @@ def worker_synth_tag_select(species_name):
             else:
                 print("Please enter a valid choice!")
 
-
 def generate_vault_dweller_side_effect():
     # Populate side effects list from file
     with open("side_effects.txt", "r") as file:
@@ -1229,7 +1245,6 @@ def generate_vault_dweller_side_effect():
     print(f"[{random_side_effect}]: {side_effects_list[random_side_effect]}")
     # Save for printing at the end
     return random_side_effect
-
 
 def modify_special(stat, stat_minimum, stat_maximum, stat_change, special_points):
     # Ensure that the stat remains within its bounds
