@@ -1,5 +1,5 @@
 from pathlib import Path
-import random
+from random import randint
 # Initialize global variables for tracking character information like stats,
 # skills, species/subspecies and background
 # these are made global so that multiple functions can reference and modify them
@@ -282,7 +282,7 @@ def input_species_choice(species_list):
                     print("You selected [-1]: Random.")
                     species_confirm = input("Is that correct? [Y/N]: ")
                     if species_confirm.strip().upper() == "Y":
-                        species_choice = random.randint(0, len(species_list) - 1)
+                        species_choice = randint(0, len(species_list) - 1)
                         print(f"Selected [{species_choice}]: {species_list[species_choice]}")
                         return species_choice
                 elif species_choice == len(species_list):
@@ -322,7 +322,7 @@ def input_background_choice(backgrounds_list):
                     print("You selected [-1]: Random.")
                     background_confirm = input("Is that correct? [Y/N]: ")
                     if background_confirm.strip().upper() == "Y":
-                        background_choice = random.randint(0, len(backgrounds_list) - 1)
+                        background_choice = randint(0, len(backgrounds_list) - 1)
                         print(f"Selected [{background_choice}]: {backgrounds_list[background_choice]}")
                         return background_choice
                 elif background_choice == len(backgrounds_list):
@@ -618,7 +618,7 @@ def add_species_bonuses(species_name):
     agility_minimum = agility
     luck_minimum = luck
 
-def add_homebrew_species_bonuses(perks_list):
+def add_homebrew_species_bonuses():
     # S.P.E.C.I.A.L. Stats
     global strength
     global perception
@@ -1240,7 +1240,7 @@ def generate_vault_dweller_side_effect():
     print("Vault Dwellers have a random side effect from")
     print("their Vault and its experiment. You rolled:")
     # Randomly select side effect
-    random_side_effect = random.randint(0, len(side_effects_list))
+    random_side_effect = randint(0, len(side_effects_list))
     # Print to user
     print(f"[{random_side_effect}]: {side_effects_list[random_side_effect]}")
     # Save for printing at the end
