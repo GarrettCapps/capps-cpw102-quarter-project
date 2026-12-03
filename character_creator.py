@@ -196,7 +196,7 @@ def main():
     try:
         add_background_bonuses(backgrounds_list[background])
     except IndexError:
-        add_homebrew_background_bonuses()
+        add_homebrew_background_bonuses(perks_list)
     # Backgrounds give one or more perks to characters
     try:
         background_perks_file_path = Path(f"perks/{backgrounds_list[background]}.txt")
@@ -1195,7 +1195,7 @@ def add_homebrew_perks(species_or_class):
         if next_perk.strip().upper() != "STOP":
             confirm =input(f"You entered {next_perk}. Is that correct?[Y/N] ").strip().upper()
             if confirm == "Y":
-                perk_list.append(next_perk)
+                perks_list.append(next_perk)
         else:
             return perks_list
                 
