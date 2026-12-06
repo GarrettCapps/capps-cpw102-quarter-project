@@ -69,7 +69,8 @@ def test_input_species_choice(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     result = character_creator.input_species_choice(species_list)
     assert result == 0
-    # Random species use
+    # Random species use, verifying that the number generated
+    # is always within the correct range
     for i in range(100):
         species_choice = -1
         inputs = iter([species_choice, "Y"])
@@ -119,7 +120,8 @@ def test_input_background_choice(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     result = character_creator.input_species_choice(backgrounds_list)
     assert result == 0
-    # Random background use
+    # Random background use, verifying that the number generated
+    # is always within the correct range
     for i in range(100):
         background_choice = -1
         inputs = iter([background_choice, "Y"])
