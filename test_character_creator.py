@@ -103,6 +103,13 @@ def test_input_species_choice(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     result = character_creator.input_species_choice(species_list)
     assert result == 1
+    # User manually chooses homebrew species
+    species_choice = len(species_list)
+    second_species_choice = 1
+    inputs = iter([species_choice, "N", second_species_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(species_list)
+    assert result == len(species_list)
 
 def test_input_background_choice(monkeypatch):
     # List used for testing
@@ -113,7 +120,7 @@ def test_input_background_choice(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     result = character_creator.input_species_choice(backgrounds_list)
     assert result == 0
-    # Random species use
+    # Random background use
     for i in range(100):
         background_choice = -1
         inputs = iter([background_choice, "Y"])
@@ -147,3 +154,10 @@ def test_input_background_choice(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     result = character_creator.input_species_choice(backgrounds_list)
     assert result == 1
+    # User manually chooses homebrew background
+    background_choice = len(backgrounds_list)
+    second_background_choice = 1
+    inputs = iter([background_choice, "N", second_background_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(backgrounds_list)
+    assert result == len(backgrounds_list)
