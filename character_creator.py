@@ -3,7 +3,7 @@ from random import randint
 # Initialize global variables for tracking character information like stats,
 # skills, species/subspecies and background
 # these are made global so that multiple functions can reference and modify them
-# Rather than pass twentry variables back and forth
+# Rather than pass twenty variables back and forth
 
 species = 0
 background = 0
@@ -1626,4 +1626,5 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
         pass
     print(f"Inventory: {", ".join(inventory)}")
 
-main()
+if __name__ == "__main__":
+    main()
