@@ -60,4 +60,46 @@ def test_modify_special():
         assert stat_output == test_case["expected_stat"]
         assert points_output == test_case["expected_points"]
 
-    
+def test_input_species_choice(monkeypatch):
+    # List used for testing
+    species_list = ["Ghoul", "Human", "Super Mutant", "Synth"]
+    # Standard use
+    species_choice = 0
+    inputs = iter([species_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(species_list)
+    assert result == 0
+    # Random species use
+    for i in range(100):
+        species_choice = -1
+        inputs = iter([species_choice, "Y"])
+        monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+        result = character_creator.input_species_choice(species_list)
+        assert result >= 0 and result <= len(species_list)
+    # Incorrect confirmation input
+    species_choice = 0
+    inputs = iter([species_choice, "    y    "])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(species_list)
+    assert result == 0
+    # User changes mind
+    species_choice = 0
+    second_species_choice = 1
+    inputs = iter([species_choice, "N", second_species_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(species_list)
+    assert result == 1
+    # Incorrect first choice
+    species_choice = 22
+    second_species_choice = 2
+    inputs = iter([species_choice, "N", second_species_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(species_list)
+    assert result == 2
+    # Invalid first choice
+    species_choice = "i"
+    second_species_choice = 1
+    inputs = iter([species_choice, "N", second_species_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(species_list)
+    assert result == 1
