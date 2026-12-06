@@ -62,7 +62,7 @@ def test_modify_special():
 
 def test_input_species_choice(monkeypatch):
     # List used for testing
-    species_list = ["Ghoul", "Human", "Super Mutant", "Synth"]
+    species_list = ["Ghoul", "Human", "Protectron" "Super Mutant", "Synth"]
     # Standard use
     species_choice = 0
     inputs = iter([species_choice, "Y"])
@@ -102,4 +102,48 @@ def test_input_species_choice(monkeypatch):
     inputs = iter([species_choice, "N", second_species_choice, "Y"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     result = character_creator.input_species_choice(species_list)
+    assert result == 1
+
+def test_input_background_choice(monkeypatch):
+    # List used for testing
+    backgrounds_list = ["Doctor", "Investigator", "Raider", "Settler", "Soldier"]
+    # Standard use
+    background_choice = 0
+    inputs = iter([background_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(backgrounds_list)
+    assert result == 0
+    # Random species use
+    for i in range(100):
+        background_choice = -1
+        inputs = iter([background_choice, "Y"])
+        monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+        result = character_creator.input_species_choice(backgrounds_list)
+        assert result >= 0 and result <= len(backgrounds_list)
+    # Incorrect confirmation input
+    background_choice = 0
+    inputs = iter([background_choice, "    y    "])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(backgrounds_list)
+    assert result == 0
+    # User changes mind
+    background_choice = 0
+    second_background_choice = 1
+    inputs = iter([background_choice, "N", second_background_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(backgrounds_list)
+    assert result == 1
+    # Incorrect first choice
+    background_choice = 22
+    second_background_choice = 2
+    inputs = iter([background_choice, "N", second_background_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(backgrounds_list)
+    assert result == 2
+    # Invalid first choice
+    background_choice = "i"
+    second_background_choice = 1
+    inputs = iter([background_choice, "N", second_background_choice, "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.input_species_choice(backgrounds_list)
     assert result == 1
