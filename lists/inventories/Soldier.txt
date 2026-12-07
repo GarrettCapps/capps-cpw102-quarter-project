@@ -4,5 +4,6 @@ Combat Armor
 Soldier Uniform
 3 Stimpaks
 1 Fusion Core
+150 Fusion Cells
 100 Caps
 OR 925 Caps

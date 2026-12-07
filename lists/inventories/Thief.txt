@@ -4,5 +4,6 @@ Leather Armor
 Road Leathers
 3 Stimpaks
 1 Stealth Boy
+60 10mm Rounds
 250 Caps
 OR 780 Caps

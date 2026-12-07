@@ -3,5 +3,6 @@ Hazmat Suit
 Lab Coat
 3 Stimpaks
 2 Mentats
+150 Fusion Cells
 100 Caps
 OR 800 Caps

@@ -4,5 +4,6 @@ Lab Coat
 5 Stimpaks
 3 Med-X
 3 Rad-Away
+150 Fusion Cells
 175 Caps
 OR 1025 Caps

@@ -4,6 +4,7 @@ Armored Vault Suit
 Pip-Boy 2000
 3 Stimpaks
 3 Rad-Away
+60 10mm Rounds
 25 Caps
 OR Pip-Boy 2000
 690 Caps

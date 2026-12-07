@@ -4,5 +4,6 @@ Mechanic Jumpsuit
 Metal Armor
 3 Robot Repair Kits
 2 Stimpaks
+60 10mm Rounds
 100 Caps
 OR 695 Caps

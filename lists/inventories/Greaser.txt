@@ -5,5 +5,6 @@ Leather Armor
 2 Stimpaks
 1 Buffout
 1 Sweet Roll
+60 10mm Rounds
 75 Caps
 OR 565 Caps

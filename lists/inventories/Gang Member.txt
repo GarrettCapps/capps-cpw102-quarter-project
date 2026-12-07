@@ -3,5 +3,6 @@ Knuckles
 Ballistic Weave Black Suit
 2 Stimpaks
 1 Jet
+250 .45 Rounds
 150 Caps
 OR 1030 Caps
