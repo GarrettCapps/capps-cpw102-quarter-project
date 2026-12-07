@@ -9,17 +9,29 @@ The Vaults & Vertibirds (V&V) Character Creator enables players of the V&V TTRPG
 Garrett Capps
 
 ## Environment setup
+Python Version 3.14.7
 
-List the Python version and the commands to create and activate a virtual environment.
+Commands to create and activate Virtual Environment:
+```console
+python -m venv .venv
 
+.venv/scripts/activate.ps1
+```
 ## Dependencies
 
-Explain how to install any packages your project needs.
+No External Dependencies required to run
 
 ## Running the project
 
-Give the command to start the program and one example of how to use it.
+Run the Character Creator with the command:
+```console
+python character_creator.py
+```
+Follow the prompts given. Reference wasteland_survival_guide_3.4.pdf for more details about character creation choices.
 
 ## Running the tests
 
-Give the command to run the unit tests.
+Run tests with the command:
+```console
+python -m pytest test_character_creator.py
+```
