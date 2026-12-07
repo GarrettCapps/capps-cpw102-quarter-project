@@ -156,9 +156,9 @@ def main():
     # input lists of species/subspecies and backgrounds
     # The user will select species and subspecies simultaneously
     # As I am unsure how I would associate them with each other with the modular approach I've taken
-    with open("species.txt", "r") as file:
+    with open("lists/species.txt", "r") as file:
         species_list = [line.strip() for line in file.readlines()]
-    with open("backgrounds.txt", "r") as file:
+    with open("lists/backgrounds.txt", "r") as file:
         backgrounds_list = [line.strip() for line in file.readlines()]
     # print some sort of header to the console
     # likely modeled after Fallout terminals
@@ -177,12 +177,12 @@ def main():
     # In a seperate file, allowing the list to be edited.
     perks_list = []
     try:
-        species_file_path = Path(f"perks/{species_list[species]}.txt")
+        species_file_path = Path(f"lists/perks/{species_list[species]}.txt")
     except IndexError:
-        species_file_path = Path(f"perks/homebrew_species.txt")
+        species_file_path = Path(f"lists/perks/homebrew_species.txt")
     if species_file_path.is_file() == True:
         # Species is not homebrew
-        perks_list.extend(add_to_list("perks", species_list[species]))
+        perks_list.extend(add_to_list("lists/perks", species_list[species]))
     else:
         # Species is homebrew
         perks_list.extend(add_homebrew_perks("species"))
@@ -199,23 +199,23 @@ def main():
         add_homebrew_background_bonuses(perks_list)
     # Backgrounds give one or more perks to characters
     try:
-        background_perks_file_path = Path(f"perks/{backgrounds_list[background]}.txt")
+        background_perks_file_path = Path(f"lists/perks/{backgrounds_list[background]}.txt")
     except IndexError:
-        background_perks_file_path = Path(f"perks/homebrew_background.txt")
+        background_perks_file_path = Path(f"lists/perks/homebrew_background.txt")
     if background_perks_file_path.is_file() == True:
         # Background is not homebrew
-        perks_list.extend(add_to_list("perks", backgrounds_list[background]))
+        perks_list.extend(add_to_list("lists/perks", backgrounds_list[background]))
     else:
         # Background is homebrew
         perks_list.extend(add_homebrew_perks("background"))
     # Backgrounds give characters their starting inventories
     inventory = []
     try:
-        inventories_file_path = Path(f"inventories/{backgrounds_list[background]}.txt")
+        inventories_file_path = Path(f"lists/inventories/{backgrounds_list[background]}.txt")
     except IndexError:
-        inventories_file_path = Path(f"inventories/homebrew.txt")
+        inventories_file_path = Path(f"lists/inventories/homebrew.txt")
     if inventories_file_path.is_file() == True:
-        inventory.extend(add_to_list("inventories", backgrounds_list[background]))
+        inventory.extend(add_to_list("lists/inventories", backgrounds_list[background]))
     else:
         # Homebrew backgrounds will be given a set caps (money) amount
         # Determined by the average from each background
@@ -1235,7 +1235,7 @@ def worker_synth_tag_select(species_name):
 
 def generate_vault_dweller_side_effect():
     # Populate side effects list from file
-    with open("side_effects.txt", "r") as file:
+    with open("lists/side_effects.txt", "r") as file:
             side_effects_list = [line.strip() for line in file.readlines()]
     print("Vault Dwellers have a random side effect from")
     print("their Vault and its experiment. You rolled:")
@@ -1619,7 +1619,7 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
     print(f"Perks: {", ".join(perks_list)}")
     try:
         if(backgrounds_list[background] == "Vault Dweller"):
-            with open("side_effects.txt", "r") as file:
+            with open("lists/side_effects.txt", "r") as file:
                 side_effects_list = [line.strip() for line in file.readlines()]
             print(f"Side Effect: {side_effects_list[side_effect]}")
     except IndexError:
