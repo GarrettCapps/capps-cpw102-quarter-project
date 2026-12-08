@@ -308,7 +308,7 @@ def input_species_choice(species_list):
             print("Please enter an integer value!")
         else:
             #only return a valid value
-            if species_choice <= len(species_list) + 1:
+            if species_choice <= len(species_list):
                 # -1 indicates a random choice
                 if species_choice == -1:
                     # Confirm the user intended to select random
@@ -367,6 +367,9 @@ def input_background_choice(backgrounds_list):
                     background_confirm = confirm()
                     if background_confirm == True:
                         return background_choice
+                elif background_choice < -1:
+                    # Invalid Choice
+                    print("Please enter a valid choice!")
                 else :
                     # Confirm the user selected the intended background
                     print(f"You selected [{background_choice}]: {backgrounds_list[background_choice]}.")
