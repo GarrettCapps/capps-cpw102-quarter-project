@@ -9,7 +9,7 @@ from os import name
 # For aesthetic reasons
 from textwrap import fill
 # Used to ensure user can read randomly selected species and backgrounds
-from time import sleep
+import time
 
 # Initialize global variables for tracking character information like stats,
 # skills, species/subspecies and background
@@ -319,7 +319,7 @@ def input_species_choice(species_list):
                     if species_confirm == True:
                         species_choice = randint(0, len(species_list) - 1)
                         print(f"Selected [{species_choice}]: {species_list[species_choice]}")
-                        sleep(1.5)
+                        time.sleep(1.5)
                         return species_choice
                 elif species_choice == len(species_list):
                     # Homebrew Species not added to species file
@@ -364,7 +364,7 @@ def input_background_choice(backgrounds_list):
                     if background_confirm == True:
                         background_choice = randint(0, len(backgrounds_list) - 1)
                         print(f"Selected [{background_choice}]: {backgrounds_list[background_choice]}")
-                        sleep(1.5)
+                        time.sleep(1.5)
                         return background_choice
                 elif background_choice == len(backgrounds_list):
                     print(f"You selected [{background_choice}]: Homebrew.")
@@ -1191,7 +1191,8 @@ def add_homebrew_background_bonuses():
     stat_tags = 2
     while stat_tags != 0:
         while True:
-            special_tag_input = input(f"What is S.P.E.C.I.A.L. Stat #{3 - stat_tags}? ")
+            print("Tagged S.P.E.C.I.A.L. Stats recieve a bonus on saving throws.")
+            special_tag_input = input(f"What is tagged S.P.E.C.I.A.L. Stat #{3 - stat_tags}? ")
             try:
                 special_tag_input = int(special_tag_input)
             except ValueError:

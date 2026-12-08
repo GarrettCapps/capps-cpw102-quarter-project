@@ -63,6 +63,7 @@ def test_modify_special():
 def test_input_species_choice(monkeypatch):
     # List used for testing
     species_list = ["Ghoul", "Human", "Protectron" "Super Mutant", "Synth"]
+
     # Standard use
     species_choice = 0
     inputs = iter([species_choice, "Y"])
