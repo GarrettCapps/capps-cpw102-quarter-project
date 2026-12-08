@@ -1191,7 +1191,8 @@ def add_homebrew_background_bonuses():
     stat_tags = 2
     while stat_tags != 0:
         while True:
-            special_tag_input = input(f"What is S.P.E.C.I.A.L. Stat #{3 - stat_tags}? ")
+            print("Tagged S.P.E.C.I.A.L. Stats recieve a bonus on saving throws.")
+            special_tag_input = input(f"What is tagged S.P.E.C.I.A.L. Stat #{3 - stat_tags}? ")
             try:
                 special_tag_input = int(special_tag_input)
             except ValueError:
