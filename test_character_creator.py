@@ -188,3 +188,8 @@ def test_confirm(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     result = character_creator.confirm()
     assert result == True
+
+    inputs = iter(["           n        "])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.confirm()
+    assert result == False
