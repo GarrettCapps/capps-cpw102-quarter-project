@@ -8,6 +8,8 @@ from os import name
 # Used for printing inventory and perk list at the end
 # For aesthetic reasons
 from textwrap import fill
+# Used to ensure user can read randomly selected species and backgrounds
+from time import sleep
 
 # Initialize global variables for tracking character information like stats,
 # skills, species/subspecies and background
@@ -317,6 +319,7 @@ def input_species_choice(species_list):
                     if species_confirm == True:
                         species_choice = randint(0, len(species_list) - 1)
                         print(f"Selected [{species_choice}]: {species_list[species_choice]}")
+                        sleep(1.5)
                         return species_choice
                 elif species_choice == len(species_list):
                     # Homebrew Species not added to species file
@@ -361,6 +364,7 @@ def input_background_choice(backgrounds_list):
                     if background_confirm == True:
                         background_choice = randint(0, len(backgrounds_list) - 1)
                         print(f"Selected [{background_choice}]: {backgrounds_list[background_choice]}")
+                        sleep(1.5)
                         return background_choice
                 elif background_choice == len(backgrounds_list):
                     print(f"You selected [{background_choice}]: Homebrew.")
