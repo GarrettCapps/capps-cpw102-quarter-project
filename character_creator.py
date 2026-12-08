@@ -295,13 +295,13 @@ def confirm(confirmation_dialog="Are you sure?[Y/N]: "):
             print("Please enter a valid response!")
 
 def input_species_choice(species_list):
+    print_header()
+    print("[-1]: Random")
+    for i in range(len(species_list)):
+            # Number each choice
+            print(f"[{i}]: {species_list[i]}")
+    print(f"[{len(species_list)}]: Homebrew")
     while True: #loop to ensure a valid input
-        print_header()
-        print("[-1]: Random")
-        for i in range(len(species_list)):
-                # Number each choice
-                print(f"[{i}]: {species_list[i]}")
-        print(f"[{len(species_list)}]: Homebrew")
         try:
             species_choice = int(input("Select a species: "))
         except ValueError: # prevent non-integer input
@@ -339,13 +339,13 @@ def input_species_choice(species_list):
 # Background choice operates functionally the same as species
 # With the exception of text
 def input_background_choice(backgrounds_list):
+    print_header()
+    print("[-1]: Random")
+    for i in range(len(backgrounds_list)):
+            # Number each choice
+            print(f"[{i}]: {backgrounds_list[i]}")
+    print(f"[{len(backgrounds_list)}]: Homebrew")
     while True: #loop to ensure a valid input
-        print_header()
-        print("[-1]: Random")
-        for i in range(len(backgrounds_list)):
-                # Number each choice
-                print(f"[{i}]: {backgrounds_list[i]}")
-        print(f"[{len(backgrounds_list)}]: Homebrew")
         try:
             background_choice = int(input("Select a background: "))
         except ValueError: # prevent non-integer input
