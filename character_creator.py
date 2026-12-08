@@ -5,6 +5,9 @@ from random import randint
 # Used to clear console for aesthetic reasons
 from subprocess import run
 from os import name
+# Used for printing inventory and perk list at the end
+# For aesthetic reasons
+from textwrap import fill
 
 # Initialize global variables for tracking character information like stats,
 # skills, species/subspecies and background
@@ -1645,7 +1648,7 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
     print(f"Hit Dice: {hit_dice_count}d{hit_dice}")
     print(f"Rad Resistance: {rad_resistance}%")
     print(f"Speed: {speed}")
-    print(f"Perks: {", ".join(perks_list)}")
+    print(fill(f"Perks: {", ".join(perks_list)}", width=53))
     try:
         if(backgrounds_list[background] == "Vault Dweller"):
             with open("lists/side_effects.txt", "r") as file:
@@ -1653,7 +1656,7 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
             print(f"Side Effect: {side_effects_list[side_effect]}")
     except IndexError:
         pass
-    print(f"Inventory: {", ".join(inventory)}")
+    print(fill(f"Inventory: {", ".join(inventory)}", width=53))
 
 if __name__ == "__main__":
     main()
