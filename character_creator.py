@@ -175,10 +175,6 @@ def main():
         species_list = [line.strip() for line in file.readlines()]
     with open("lists/backgrounds.txt", "r") as file:
         backgrounds_list = [line.strip() for line in file.readlines()]
-    # print some sort of header to the console
-    # likely modeled after Fallout terminals
-    # for the sake of aesthetics
-    print_header()
     # Prompt user to select species
     species = input_species_choice(species_list)
     # The Worker subspecies of Synths (synthetic humans) get a choice on
@@ -206,12 +202,11 @@ def main():
     #Update S.P.E.C.I.A.L. modifiers now that S.P.E.C.I.A.L. has been distributed
     calculate_special_modifiers()
     # Prompt user to select a background
-    print_header()
     background = input_background_choice(backgrounds_list)
     try:
         add_background_bonuses(backgrounds_list[background])
     except IndexError:
-        add_homebrew_background_bonuses(perks_list)
+        add_homebrew_background_bonuses()
     # Backgrounds give one or more perks to characters
     try:
         background_perks_file_path = Path(f"lists/perks/{backgrounds_list[background]}.txt")
@@ -279,8 +274,9 @@ def print_footer():
     print("      ROBCO INDUSTRIES UNIFIED OPERATING SYSTEM      ")
     print("        COPYRIGHT 2075-2077 ROBCO INDUSTRIES         ")
     print("=====================================================")
+    # Credit the creators of V&V as they are credited in the W.S.G.
     print("               Vaults & Vertibirds by:               ")
-    print("           ThunderMateria and Mike_R_Phone           ")
+    print("         u/ThunderMateria and u/Mike_R_Phone         ")
     print("=====================================================")
     print("                    POWERING DOWN                    ")
     print("                       Goodbye!                      ")
@@ -300,6 +296,7 @@ def confirm(confirmation_dialog="Are you sure?[Y/N]: "):
 
 def input_species_choice(species_list):
     while True: #loop to ensure a valid input
+        print_header()
         print("[-1]: Random")
         for i in range(len(species_list)):
                 # Number each choice
@@ -327,6 +324,9 @@ def input_species_choice(species_list):
                     species_confirm = confirm()
                     if species_confirm == True:
                         return species_choice
+                elif species_choice < -1:
+                    # Invalid choice
+                    print("Please enter a valid choice!")
                 else :
                     # Confirm the user selected the intended species
                     print(f"You selected [{species_choice}]: {species_list[species_choice]}.")
@@ -340,6 +340,7 @@ def input_species_choice(species_list):
 # With the exception of text
 def input_background_choice(backgrounds_list):
     while True: #loop to ensure a valid input
+        print_header()
         print("[-1]: Random")
         for i in range(len(backgrounds_list)):
                 # Number each choice
@@ -1158,7 +1159,7 @@ def add_background_bonuses(background_name):
             # Homebrew Background Handling
             add_homebrew_background_bonuses()
 
-def add_homebrew_background_bonuses(perks_list):
+def add_homebrew_background_bonuses():
     # S.P.E.C.I.A.L. Stats tagged variables
     global strength_tagged
     global perception_tagged
@@ -1234,7 +1235,6 @@ def add_homebrew_background_bonuses(perks_list):
     # As with homebrew races, rather than inputting a background tag skill
     # From the user, instead give them an additional tag skill
     tags_left += 1
-    perks_list.extend(add_homebrew_perks("background"))
         
 def add_to_list(file_path, filename):
     # Opens file for species's or background's perk(s)
@@ -1252,7 +1252,7 @@ def add_homebrew_perks(species_or_class):
             perk_confirm = confirm(f"You entered {next_perk}. Is that correct?[Y/N] ")
             if perk_confirm == True:
                 perks_list.append(next_perk)
-        else:
+        elif next_perk.strip().upper() == "STOP":
             return perks_list
                 
 def worker_synth_tag_select(species_name):
