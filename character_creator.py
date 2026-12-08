@@ -1532,6 +1532,12 @@ def distribute_skill_tags():
     global sneak_tagged
     global tags_left
     while True:
+        # Prevent infinite loop if all skills are (somehow) tagged
+        skill_tags = [melee_tagged,energy_tagged, explosives_tagged, lockpick_tagged, big_guns_tagged, survival_tagged, 
+                  unarmed_tagged, barter_tagged, speech_tagged, medicine_tagged, repair_tagged, science_tagged, 
+                  small_guns_tagged, sneak_tagged ]
+        if all(skill_tags) == True and tags_left >= 1:
+                break
         print_header()
         print(f"[0]: {tagged_or_not(melee_tagged)} Melee Weapons")
         print(f"[1]: {tagged_or_not(energy_tagged)} Energy Weapons")
