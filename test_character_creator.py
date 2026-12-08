@@ -161,3 +161,30 @@ def test_input_background_choice(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     result = character_creator.input_species_choice(backgrounds_list)
     assert result == len(backgrounds_list)
+
+def test_confirm(monkeypatch):
+    # Confirm Positive
+    inputs = iter(["Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.confirm()
+    assert result == True
+    # Confirm Negative
+    inputs = iter(["N"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.confirm()
+    assert result == False
+    # Confirm integer input
+    inputs = iter(["1", "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.confirm()
+    assert result == True
+    # Confirm character input
+    inputs = iter(["()", "Y"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.confirm()
+    assert result == True
+    # Confirm improper input
+    inputs = iter(["           y        "])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    result = character_creator.confirm()
+    assert result == True
