@@ -262,6 +262,16 @@ def print_footer():
     print("                      Goodbye!                       ")
     print("=====================================================")
 
+def confirm(confirmation_dialog="Are you sure?[Y/N]: "):
+    while True:
+        confirmation = input(confirmation_dialog).strip().upper()
+        if confirmation == "Y":
+            return True
+        elif confirmation == "N":
+            return False
+        else:
+            print("Please enter a valid response!")
+
 def input_species_choice(species_list):
     while True: #loop to ensure a valid input
         print("[-1]: Random")
@@ -280,22 +290,22 @@ def input_species_choice(species_list):
                 if species_choice == -1:
                     # Confirm the user intended to select random
                     print("You selected [-1]: Random.")
-                    species_confirm = input("Is that correct? [Y/N]: ")
-                    if species_confirm.strip().upper() == "Y":
+                    species_confirm = confirm()
+                    if species_confirm == True:
                         species_choice = randint(0, len(species_list) - 1)
                         print(f"Selected [{species_choice}]: {species_list[species_choice]}")
                         return species_choice
                 elif species_choice == len(species_list):
                     # Homebrew Species not added to species file
                     print(f"You selected [{species_choice}]: Homebrew.")
-                    species_confirm = input("Is that correct? [Y/N]: ")
-                    if species_confirm.strip().upper() == "Y":
+                    species_confirm = confirm()
+                    if species_confirm == True:
                         return species_choice
                 else :
                     # Confirm the user selected the intended species
                     print(f"You selected [{species_choice}]: {species_list[species_choice]}.")
-                    species_confirm = input("Is that correct? [Y/N]: ")
-                    if species_confirm.strip().upper() == "Y":
+                    species_confirm = confirm()
+                    if species_confirm == True:
                         return species_choice
             else:
                 print("Please enter a valid choice!")
@@ -320,21 +330,21 @@ def input_background_choice(backgrounds_list):
                 if background_choice == -1:
                     # Confirm the user intended to select random
                     print("You selected [-1]: Random.")
-                    background_confirm = input("Is that correct? [Y/N]: ")
-                    if background_confirm.strip().upper() == "Y":
+                    background_confirm = confirm()
+                    if background_confirm == True:
                         background_choice = randint(0, len(backgrounds_list) - 1)
                         print(f"Selected [{background_choice}]: {backgrounds_list[background_choice]}")
                         return background_choice
                 elif background_choice == len(backgrounds_list):
                     print(f"You selected [{background_choice}]: Homebrew.")
-                    background_confirm = input("Is that correct? [Y/N]: ")
-                    if background_confirm.strip().upper() == "Y":
+                    background_confirm = confirm()
+                    if background_confirm == True:
                         return background_choice
                 else :
                     # Confirm the user selected the intended background
                     print(f"You selected [{background_choice}]: {backgrounds_list[background_choice]}.")
-                    background_confirm = input("Is that correct? [Y/N]: ")
-                    if background_confirm.strip().upper() == "Y":
+                    background_confirm = confirm()
+                    if background_confirm == True:
                         return background_choice
             else:
                 print("Please enter a valid choice!")
@@ -686,8 +696,8 @@ def add_homebrew_species_bonuses():
                             break
                         else:
                             print("Please enter a valid bonus!")
-            confirm = input("Are you sure?[Y/N] ").strip().upper()
-            if confirm == "Y":
+            homebrew_confirm = confirm()
+            if homebrew_confirm == True:
                 break
         match stat_to_modify:
             case 0:
@@ -787,8 +797,8 @@ def add_homebrew_species_bonuses():
                         print("Speed must be divisible by 5!")
                 else:
                     print("Speed must be positive!")
-        confirm = input(f"You entered {speed_input}. Are you sure?[Y/N] ").strip().upper()
-        if confirm == "Y":
+        homebrew_confirm = confirm(f"You entered {speed_input}. Are you sure?[Y/N] ")
+        if homebrew_confirm == True:
             break
     speed = speed_input
     # Input hit dice and hit dice count
@@ -822,8 +832,8 @@ def add_homebrew_species_bonuses():
                 else:
                     print("Hit Dice must be a valid type of dice (4, 6, 8, 10, 12, 20, 100)!")
         
-        confirm = input(f"You entered {hit_dice_count_input}d{hit_dice_input}. Are you sure?[Y/N] ").strip().upper()
-        if confirm == "Y":
+        homebrew_confirm = confirm(f"You entered {hit_dice_count_input}d{hit_dice_input}. Are you sure?[Y/N] ")
+        if homebrew_confirm == True:
             break
     hit_dice_count = hit_dice_count_input
     hit_dice = hit_dice_input
@@ -843,8 +853,8 @@ def add_homebrew_species_bonuses():
                     break
                 else:
                     print("Rad resistance must be between 0 and 100!")
-        confirm = input(f"You entered {rad_resistance_input}%. Are you sure?[Y/N] ").strip().upper()
-        if confirm == "Y":
+        homebrew_confirm = confirm(f"You entered {rad_resistance_input}%. Are you sure?[Y/N] ")
+        if homebrew_confirm == True:
             break
     rad_resistance = rad_resistance_input
    
@@ -1134,8 +1144,8 @@ def add_homebrew_background_bonuses(perks_list):
                 print("Please input an integer value!")
             else:
                 if(special_tag_input >=0 and special_tag_input <= 6):
-                    confirm = input("Are you sure?[Y/N] ").strip().upper()
-                    if confirm == "Y":
+                    homebrew_confirm = confirm()
+                    if homebrew_confirm == True:
                         break
                 else:
                     print("Please select a valid stat!")
@@ -1193,8 +1203,8 @@ def add_homebrew_perks(species_or_class):
     while True:
         next_perk = input(f"Enter the next perk for your {species_or_class}. Enter STOP to finish: ")
         if next_perk.strip().upper() != "STOP":
-            confirm =input(f"You entered {next_perk}. Is that correct?[Y/N] ").strip().upper()
-            if confirm == "Y":
+            perk_confirm = confirm(f"You entered {next_perk}. Is that correct?[Y/N] ")
+            if perk_confirm == True:
                 perks_list.append(next_perk)
         else:
             return perks_list
@@ -1220,8 +1230,8 @@ def worker_synth_tag_select(species_name):
                     print("Barter.")
                 else:
                     print("Science.")
-                synth_tag_confirm = input("Is that correct? [Y/N]:")
-                if synth_tag_confirm.strip().upper() == "Y":
+                synth_tag_confirm = confirm()
+                if synth_tag_confirm == True:
                     if synth_tag_choice == 0:
                         barter_tagged = True
                         barter_locked = True
@@ -1396,11 +1406,11 @@ def distribute_special():
             print(f"[7]: Luck: {luck}")
             print(f"S.P.E.C.I.A.L. Points remaining: {special_points}")
             while True:
-                stat_confirm = input("Confirm stats? [Y/N]: ").strip().upper()
-                if stat_confirm == "Y":
+                stat_confirm = confirm("Confirm stats? [Y/N]: ")
+                if stat_confirm == True:
                     #Confirmed
                     return
-                elif stat_confirm == "N":
+                elif stat_confirm == False:
                     # Unconfirmed
                     # Reset S.P.E.C.I.A.L.
                     break
@@ -1553,10 +1563,10 @@ def distribute_skill_tags():
             print(f"[13]: {tagged_or_not(sneak_tagged)} Sneak")
             print(f"Skill Tags remaining: {tags_left}.")
             while True:
-                tags_confirm = input("Confirm tagged skills? [Y/N]: ").strip().upper()
-                if tags_confirm == "Y":
+                tags_confirm = confirm("Confirm tagged skills? [Y/N]: ")
+                if tags_confirm == True:
                     return
-                elif tags_confirm == "N":
+                elif tags_confirm == False:
                     break
 
 def calculate_skill(skill, skill_tagged, related_stat):

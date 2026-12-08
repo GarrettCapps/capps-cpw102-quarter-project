@@ -100,7 +100,7 @@ def test_input_species_choice(monkeypatch):
     # Invalid first choice
     species_choice = "i"
     second_species_choice = 1
-    inputs = iter([species_choice, "N", second_species_choice, "Y"])
+    inputs = iter([species_choice, second_species_choice, "Y"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     result = character_creator.input_species_choice(species_list)
     assert result == 1
