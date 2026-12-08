@@ -1605,7 +1605,14 @@ def calculate_skill(skill, skill_tagged, related_stat):
     if skill_tagged == True:
         skill += TAGGED_BONUS
     return skill
-    
+
+def input_character_name():
+    while True:
+        character_name = input("Name your character: ")
+        name_confirm = confirm(f"You entered {character_name}. Are you sure?[Y/N]: ")
+        if name_confirm == True:
+            return character_name
+
 def print_character_sheet(species_list, backgrounds_list, perks_list, inventory):
     print(fill(f"Character Name: {character_name}", width=53))
     try:
@@ -1663,13 +1670,6 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
     except IndexError:
         pass
     print(fill(f"Inventory: {", ".join(inventory)}", width=53))
-
-def input_character_name():
-    while True:
-        character_name = input("Name your character: ")
-        name_confirm = confirm(f"You entered {character_name}. Are you sure?[Y/N]: ")
-        if name_confirm == True:
-            return character_name
 
 if __name__ == "__main__":
     main()
