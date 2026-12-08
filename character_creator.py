@@ -143,6 +143,9 @@ sneak_locked = False
 # Track remaining points to distribute
 special_points = 33
 
+# Used entirely for aesthetics
+character_name = ""
+
 def main():
     # use the global variables
     global species
@@ -164,6 +167,7 @@ def main():
     global science
     global small_guns
     global sneak
+    global character_name
     # input lists of species/subspecies and backgrounds
     # The user will select species and subspecies simultaneously
     # As I am unsure how I would associate them with each other with the modular approach I've taken
@@ -253,6 +257,7 @@ def main():
     sneak = calculate_skill(sneak, sneak_tagged, agility)
     # Calculate character's Hit Points
     hit_points = calculate_hit_points(hit_dice, endurance_modifier)
+    character_name = input_character_name()
     # Final output
     print_header()
     print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
@@ -1602,6 +1607,7 @@ def calculate_skill(skill, skill_tagged, related_stat):
     return skill
     
 def print_character_sheet(species_list, backgrounds_list, perks_list, inventory):
+    print(fill(f"Character Name: {character_name}", width=53))
     try:
         print(f"Species: {species_list[species]}")
     except IndexError:
@@ -1657,6 +1663,13 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
     except IndexError:
         pass
     print(fill(f"Inventory: {", ".join(inventory)}", width=53))
+
+def input_character_name():
+    while True:
+        character_name = input("Name your character: ")
+        name_confirm = confirm(f"You entered {character_name}. Are you sure?[Y/N]: ")
+        if name_confirm == True:
+            return character_name
 
 if __name__ == "__main__":
     main()
