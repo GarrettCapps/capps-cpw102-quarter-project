@@ -445,6 +445,7 @@ def add_species_bonuses(species_name):
             endurance += 1
             
             sneak_tagged = True
+            sneak_locked = True
         case "Gunner Assaultron":
             agility += 2
             speed = 35
@@ -454,6 +455,7 @@ def add_species_bonuses(species_name):
 
             perception += 1
             energy_tagged = True
+            energy_locked = True
         case "Ghoul":
             endurance += 2
             speed = 35
@@ -462,6 +464,7 @@ def add_species_bonuses(species_name):
 
             agility += 1
             sneak_tagged = True
+            sneak_locked = True
         case "Glowing One Ghoul":
             endurance += 2
             speed = 35
@@ -470,6 +473,7 @@ def add_species_bonuses(species_name):
 
             endurance += 1
             sneak_tagged = True
+            sneak_locked = True
         case "Human":
             charisma += 2
             speed = 30
@@ -489,6 +493,7 @@ def add_species_bonuses(species_name):
 
             luck += 1
             repair_tagged = True
+            repair_locked = True
         case "Mr. Gutsy":
             intelligence += 2
             speed = 35
@@ -498,6 +503,7 @@ def add_species_bonuses(species_name):
 
             endurance += 1
             energy_tagged = True
+            energy_locked = True
         case "Miss Nanny":
             intelligence += 2
             speed = 35
@@ -507,6 +513,7 @@ def add_species_bonuses(species_name):
 
             charisma += 1
             medicine_tagged = True
+            medicine_locked = True
         case "Protectron Fire Brigadier":
             endurance += 2
             speed = 25
@@ -516,6 +523,7 @@ def add_species_bonuses(species_name):
 
             endurance += 1
             unarmed_tagged = True
+            unarmed_locked = True
         case "Medic Protectron":
             endurance += 2
             speed = 25
@@ -525,6 +533,7 @@ def add_species_bonuses(species_name):
 
             intelligence += 1
             medicine_tagged = True
+            medicine_locked = True
         case "Police Protectron":
             endurance += 2
             speed = 25
@@ -534,6 +543,7 @@ def add_species_bonuses(species_name):
 
             perception += 1
             energy_tagged = True
+            energy_locked = True
         case "Utility Protectron":
             endurance += 2
             speed = 25
@@ -543,6 +553,7 @@ def add_species_bonuses(species_name):
 
             strength += 1
             unarmed_tagged = True
+            unarmed_locked = True
         case "Think Tank Robobrain":
             intelligence += 2
             speed = 30
@@ -552,6 +563,7 @@ def add_species_bonuses(species_name):
 
             luck += 1
             science_tagged = True
+            science_locked = True
         case "Mariposa Robobrain":
             intelligence += 2
             speed = 25
@@ -561,6 +573,7 @@ def add_species_bonuses(species_name):
 
             strength += 1
             repair_tagged = True
+            repair_locked = True
         case "RobCo Securitron":
             luck += 2
             speed = 35
@@ -570,6 +583,7 @@ def add_species_bonuses(species_name):
 
             endurance += 1
             science_tagged = True
+            science_locked = True
         case "Independent Securitron":
             luck += 2
             speed = 35
@@ -579,6 +593,7 @@ def add_species_bonuses(species_name):
 
             charisma += 1
             barter_tagged = True
+            barter_locked = True
         case "East Coast Super Mutant":
             strength += 2
             speed = 30
@@ -588,6 +603,7 @@ def add_species_bonuses(species_name):
 
             endurance += 1
             small_guns_tagged = True
+            small_guns_locked = True
         case "West Coast Super Mutant":
             strength += 2
             speed = 30
@@ -597,6 +613,7 @@ def add_species_bonuses(species_name):
 
             intelligence += 1
             melee_tagged = True
+            melee_locked = True
         case "Nightkin Super Mutant":
             strength += 2
             speed = 30
@@ -606,6 +623,7 @@ def add_species_bonuses(species_name):
 
             agility += 1
             sneak_tagged = True
+            sneak_locked = True
         case "Gen. 2 Synth Strider":
             endurance += 1
             intelligence += 1
@@ -616,6 +634,7 @@ def add_species_bonuses(species_name):
 
             perception += 1
             energy_tagged = True
+            energy_locked = True
         case "Gen. 2 Synth Worker":
             endurance += 1
             intelligence += 1
@@ -634,6 +653,7 @@ def add_species_bonuses(species_name):
 
             perception += 1
             energy_tagged = True
+            energy_locked = True
         case "Gen. 3 Synth Worker":
             perception += 2
             speed = 30
@@ -1479,12 +1499,12 @@ def toggle_tag_skill(skill_tagged, skill_locked, skill_name, tags_left):
     if skill_locked == False:
         if skill_tagged == True:
             skill_tagged = False
-            tags_left -= 1
+            tags_left += 1
         else:
             skill_tagged = True
             tags_left -= 1
     else:
-        print(f"{skill_name} is tagged by your species, and so can not be changed!")
+        print(f"{skill_name} is tagged by your species or background, and can not be changed!")
     return skill_tagged, tags_left
 
 def distribute_skill_tags():
@@ -1670,6 +1690,68 @@ def print_character_sheet(species_list, backgrounds_list, perks_list, inventory)
     except IndexError:
         pass
     print(fill(f"Inventory: {", ".join(inventory)}", width=53))
+    print("")
+    confirm_output = confirm(f"Would you like to save {character_name} to a file?[Y/N]: ")
+    if confirm_output == True:
+        output_character_sheet(species_list, backgrounds_list, perks_list, inventory)
 
+def output_character_sheet(species_list, backgrounds_list, perks_list, inventory):
+    with open(f"{character_name}.txt", "w", encoding="utf-8") as character_sheet:
+        character_sheet.write((f"Character Name: {character_name}\n"))
+        try:
+            character_sheet.write(f"Species: {species_list[species]}\n")
+        except IndexError:
+            character_sheet.write("Species: Homebrew\n")
+        try:
+            character_sheet.write(f"Background: {backgrounds_list[background]}\n")
+        except IndexError:
+            character_sheet.write("Background: Homebrew\n")
+        character_sheet.write("\n")
+        character_sheet.write("S.P.E.C.I.A.L. STATS:\n")
+        character_sheet.write(f"{tagged_or_not(strength_tagged)} Strength: {strength}\n")
+        character_sheet.write(f"Strength Modifier: {strength_modifier}\n")
+        character_sheet.write(f"{tagged_or_not(perception_tagged)} Perception: {perception}\n")
+        character_sheet.write(f"Perception Modifier: {perception_modifier}\n")
+        character_sheet.write(f"{tagged_or_not(endurance_tagged)} Endurance: {endurance}\n")
+        character_sheet.write(f"Endurance Modifier: {endurance_modifier}\n")
+        character_sheet.write(f"{tagged_or_not(charisma_tagged)} Charisma: {charisma}\n")
+        character_sheet.write(f"Charisma Modifier: {charisma_modifier}\n")
+        character_sheet.write(f"{tagged_or_not(intelligence_tagged)} Intelligence: {intelligence}\n")
+        character_sheet.write(f"Intelligence Modifier: {intelligence_modifier}\n")
+        character_sheet.write(f"{tagged_or_not(agility_tagged)} Agility: {agility}\n")
+        character_sheet.write(f"Agility Modifier: {agility_modifier}\n")
+        character_sheet.write(f"{tagged_or_not(luck_tagged)} Luck: {luck}\n")
+        character_sheet.write(f"Luck Modifier: {luck_modifier}\n")
+        character_sheet.write("\n")
+        character_sheet.write("SKILLS:\n")
+        character_sheet.write(f"{tagged_or_not(melee_tagged)} Melee Weapons: {melee}\n")
+        character_sheet.write(f"{tagged_or_not(energy_tagged)} Energy Weapons: {energy}\n")
+        character_sheet.write(f"{tagged_or_not(explosives_tagged)} Explosives: {explosives}\n")
+        character_sheet.write(f"{tagged_or_not(lockpick_tagged)} Lockpick: {lockpick}\n")
+        character_sheet.write(f"{tagged_or_not(big_guns_tagged)} Big Guns: {big_guns}\n")
+        character_sheet.write(f"{tagged_or_not(survival_tagged)} Survival: {survival}\n")
+        character_sheet.write(f"{tagged_or_not(unarmed_tagged)} Unarmed: {unarmed}\n")
+        character_sheet.write(f"{tagged_or_not(barter_tagged)} Barter: {barter}\n")
+        character_sheet.write(f"{tagged_or_not(speech_tagged)} Speech: {speech}\n")
+        character_sheet.write(f"{tagged_or_not(medicine_tagged)} Medicine: {medicine}\n")
+        character_sheet.write(f"{tagged_or_not(repair_tagged)} Repair: {repair}\n")
+        character_sheet.write(f"{tagged_or_not(science_tagged)} Science: {science}\n")
+        character_sheet.write(f"{tagged_or_not(small_guns_tagged)} Small Guns: {small_guns}\n")
+        character_sheet.write(f"{tagged_or_not(sneak_tagged)} Sneak: {sneak}\n")
+        character_sheet.write("\n")
+        character_sheet.write("OTHER STATS:\n")
+        character_sheet.write(f"Hit Points: {hit_points}\n")
+        character_sheet.write(f"Hit Dice: {hit_dice_count}d{hit_dice}\n")
+        character_sheet.write(f"Rad Resistance: {rad_resistance}%\n")
+        character_sheet.write(f"Speed: {speed}\n")
+        character_sheet.write(f"Perks: {", ".join(perks_list)}\n")
+        try:
+            if(backgrounds_list[background] == "Vault Dweller\n"):
+                with open("lists/side_effects.txt", "r\n") as file:
+                    side_effects_list = [line.strip() for line in file.readlines()]
+                character_sheet.write(f"Side Effect: {side_effects_list[side_effect]}\n")
+        except IndexError:
+            pass
+        character_sheet.write(f"Inventory: {", ".join(inventory)}\n")
 if __name__ == "__main__":
     main()
