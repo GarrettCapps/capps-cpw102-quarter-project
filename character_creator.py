@@ -195,7 +195,7 @@ def main():
         species_file_path = Path(f"lists/perks/homebrew_species.txt")
     if species_file_path.is_file() == True:
         # Species is not homebrew
-        perks_list.extend(add_to_list("lists/perks", species_list[species]))
+        perks_list.extend(add_to_list("lists/perks/", species_list[species]))
     else:
         # Species is homebrew
         perks_list.extend(add_homebrew_perks("species"))
@@ -216,7 +216,7 @@ def main():
         background_perks_file_path = Path(f"lists/perks/homebrew_background.txt")
     if background_perks_file_path.is_file() == True:
         # Background is not homebrew (or is homebrew and has a file manually added)
-        perks_list.extend(add_to_list("lists/perks", backgrounds_list[background]))
+        perks_list.extend(add_to_list("lists/perks/", backgrounds_list[background]))
     else:
         # Background is homebrew
         perks_list.extend(add_homebrew_perks("background"))
